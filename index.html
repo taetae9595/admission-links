@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4c6ef5">
+<meta name="description" content="입시·진로 관련 사이트를 한곳에 모아 두고 직접 추가·수정·삭제하는 링크 모음. 내 기기 브라우저에만 저장됩니다.">
+<title>입시·진로 사이트 모음</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c6ef5'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M27 37l10-10'/%3E%3Cpath d='M23 41a8 8 0 0 1 0-11l5-5a8 8 0 0 1 11 0'/%3E%3Cpath d='M41 23a8 8 0 0 1 0 11l-5 5a8 8 0 0 1-11 0'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f3f5fb;
+    --surface:#ffffff;
+    --ink:#182136;
+    --ink-2:#3c4659;
+    --muted:#6b7689;
+    --line:#e3e8f1;
+    --primary:#4c6ef5;
+    --primary-dark:#3b5be0;
+    --primary-soft:#eef2ff;
+    --danger:#c92a2a;
+    --star:#f59f00;
+    --radius:16px;
+    --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+    --shadow:0 6px 18px rgba(16,24,40,.07);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:15px;line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.no-scroll{overflow:hidden}
+  [hidden]{display:none !important}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 14px}
+
+  /* ── Header ─────────────────────────────── */
+  .header-inner{padding-top:10px;padding-bottom:4px;display:flex;flex-direction:column;gap:7px}
+  .bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-icon{
+    width:34px;height:34px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,#4c6ef5,#7048e8);
+    display:grid;place-items:center;font-size:17px;color:#fff;
+    box-shadow:0 4px 10px rgba(76,110,245,.28);
+  }
+  .brand-text{min-width:0}
+  h1{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
+  .brand-sub{margin:1px 0 0;font-size:12px;color:var(--muted);display:none;white-space:nowrap}
+  @media (min-width:760px){ .brand-sub{display:block} h1{font-size:19px} }
+
+  .bar-search{display:flex;gap:7px}
+  .search-box{
+    flex:1;min-width:0;display:flex;align-items:center;gap:6px;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:12px;
+    padding:0 8px 0 11px;height:42px;box-shadow:var(--shadow-sm);
+  }
+  .search-box:focus-within{border-color:#9db0ff;box-shadow:0 0 0 3px rgba(76,110,245,.14)}
+  .search-ico{font-size:14px;opacity:.6;flex:none}
+  #searchInput{
+    flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;
+    font-size:15px;padding:0;
+  }
+  #searchInput::-webkit-search-cancel-button{display:none}
+  .search-clear{
+    flex:none;width:26px;height:26px;border:0;border-radius:8px;
+    background:#eef1f6;color:#5b6579;font-size:12px;display:grid;place-items:center;
+  }
+  .search-clear:hover{background:#e3e7ef}
+  .select-sort{
+    height:42px;max-width:134px;flex:none;
+    border:1.5px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:0 26px 0 10px;font-size:13px;font-weight:600;color:var(--ink-2);
+    -webkit-appearance:none;appearance:none;box-shadow:var(--shadow-sm);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b7689' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;background-size:16px;
+  }
+
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;padding:1px 1px 5px;margin:0 -1px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;display:inline-flex;align-items:center;gap:5px;
+    border:1.5px solid var(--line);background:var(--surface);color:#4a5568;
+    border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  }
+  .tab:hover{border-color:#c3cffd;color:var(--primary)}
+  .tab.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 10px rgba(76,110,245,.28)}
+  .tab .cnt{font-size:11.5px;font-weight:700;background:rgba(24,33,54,.07);border-radius:999px;padding:1px 6px;line-height:1.45}
+  .tab.active .cnt{background:rgba(255,255,255,.24)}
+
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);min-height:26px}
+  .count-info{font-weight:600}
+  @media (max-width:559px){ .count-info{display:none} .meta-links{margin-left:auto} }
+  .meta-links{display:flex;gap:2px;margin-left:auto}
+  .link-btn{
+    border:0;background:transparent;padding:4px 7px;border-radius:9px;
+    color:#4959b8;font-size:12.5px;font-weight:700;white-space:nowrap;
+  }
+  .link-btn:hover{background:var(--primary-soft)}
+
+  /* ── Cards ─────────────────────────────── */
+  main{padding-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px;padding-top:4px}
+  @media (min-width:620px){ .grid{grid-template-columns:repeat(2,1fr);gap:12px} }
+  @media (min-width:1000px){ .grid{grid-template-columns:repeat(3,1fr)} }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 12px 8px;display:flex;flex-direction:column;gap:7px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+    position:relative;
+  }
+  @media (hover:hover){
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#d2dbfa}
+  }
+  .card.is-fav{border-color:#ffe3a3}
+  .card-head{display:flex;align-items:flex-start;gap:6px}
+  .site-main{
+    flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+    text-decoration:none;border-radius:10px;padding:1px;
+  }
+  .site-main:hover .site-name{color:var(--primary)}
+  .site-icon{
+    width:40px;height:40px;border-radius:12px;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:17px;
+    background:var(--tint-soft,#eef2ff);color:var(--tint,#4c6ef5);
+  }
+  .site-text{display:flex;flex-direction:column;min-width:0}
+  .site-name{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}
+  .site-host{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star-btn{
+    flex:none;width:34px;height:34px;border:0;border-radius:10px;background:transparent;
+    color:#c3cad8;font-size:19px;line-height:1;display:grid;place-items:center;
+    transition:background .15s,color .15s,transform .1s;
+  }
+  .star-btn:hover{background:#fff6e0;color:var(--star)}
+  .star-btn:active{transform:scale(.9)}
+  .star-btn[aria-pressed="true"]{color:var(--star)}
+  .site-memo{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.45;overflow-wrap:anywhere}
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .tag{font-size:11.5px;font-weight:600;color:#5b6579;background:#f1f4f9;border-radius:999px;padding:2px 8px}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding-top:7px;margin-top:auto;border-top:1px dashed var(--line);
+  }
+  .badge{
+    font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap;
+    background:var(--tint-soft,#eef2ff);color:var(--tint,#4c6ef5);
+  }
+  .foot-actions{display:flex;gap:1px}
+  .chip-btn{
+    border:0;background:transparent;border-radius:8px;padding:5px 6px;
+    font-size:12px;font-weight:700;color:#5b6579;text-decoration:none;
+    display:inline-flex;align-items:center;gap:2px;white-space:nowrap;
+  }
+  .chip-btn:hover{background:#eef1f6;color:var(--ink)}
+  .chip-btn.go{color:var(--primary)}
+  .chip-btn.go:hover{background:var(--primary-soft)}
+  .chip-btn.danger:hover{background:#fdecec;color:var(--danger)}
+
+  .tint-indigo{--tint:#4c6ef5;--tint-soft:#eef2ff}
+  .tint-blue{--tint:#1c7ed6;--tint-soft:#e7f2fc}
+  .tint-teal{--tint:#0c8599;--tint-soft:#e3f5f8}
+  .tint-violet{--tint:#7048e8;--tint-soft:#f1ebff}
+  .tint-orange{--tint:#e8590c;--tint-soft:#fff1e8}
+  .tint-slate{--tint:#5c677d;--tint-soft:#eef0f4}
+  .tint-rose{--tint:#c2255c;--tint-soft:#fdecf3}
+  .tint-green{--tint:#2b8a3e;--tint-soft:#e8f6ec}
+  .tint-cyan{--tint:#0b7285;--tint-soft:#e3f4f6}
+  .tint-gold{--tint:#a06a00;--tint-soft:#fff6dd}
+
+  .empty{
+    text-align:center;padding:34px 16px 36px;margin-top:4px;
+    background:var(--surface);border:1.5px dashed #d3daea;border-radius:18px;color:var(--muted);
+  }
+  .empty .e-ico{font-size:32px;line-height:1;margin-bottom:8px}
+  .empty h3{margin:0 0 4px;font-size:16px;color:var(--ink)}
+  .empty p{margin:0 0 14px;font-size:13.5px;overflow-wrap:anywhere}
+
+  .foot{padding-bottom:calc(26px + env(safe-area-inset-bottom));font-size:12px;color:#8a94a6;text-align:center;line-height:1.6}
+  .foot b{font-weight:700;color:#7a8599}
+
+  /* ── Buttons ───────────────────────────── */
+  .btn{
+    height:42px;padding:0 15px;border-radius:12px;border:1.5px solid transparent;
+    font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+    white-space:nowrap;transition:background .15s,transform .1s,box-shadow .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(76,110,245,.28)}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{background:#f6f8fc}
+  .btn-danger{background:#e03131;color:#fff;box-shadow:0 4px 12px rgba(224,49,49,.22)}
+  .btn-danger:hover{background:#c92a2a}
+  .bar-top .btn-primary{height:38px;padding:0 12px;font-size:13.5px}
+  @media (max-width:430px){
+    .bar-top .btn-primary{padding:0 10px;font-size:13px}
+    .bar-top .btn-long{display:none}
+  }
+
+  /* ── Overlay / Sheet ───────────────────── */
+  .overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.44);
+    display:flex;align-items:flex-end;justify-content:center;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    animation:fade .15s ease;
+  }
+  .overlay.confirm{z-index:70;align-items:center;padding:20px}
+  .sheet{
+    background:var(--surface);width:100%;max-width:480px;
+    border-radius:20px 20px 0 0;max-height:90vh;max-height:90dvh;
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 -10px 40px rgba(15,23,42,.2);
+    animation:sheetUp .2s ease;
+  }
+  @media (min-width:640px){
+    .overlay:not(.confirm){align-items:center;padding:20px}
+    .sheet{border-radius:20px;max-height:86vh;animation:pop .18s ease}
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:scale(1);opacity:1}}
+
+  .sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 18px 8px}
+  .sheet-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .icon-btn{
+    flex:none;width:32px;height:32px;border:0;border-radius:10px;background:#eef1f6;
+    color:#4a5568;font-size:13px;display:grid;place-items:center;
+  }
+  .icon-btn:hover{background:#e2e7f0}
+  .sheet-body{padding:6px 18px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+  .sheet-foot{
+    flex:none;display:flex;gap:8px;justify-content:flex-end;
+    padding:10px 18px calc(14px + env(safe-area-inset-bottom));
+    border-top:1px solid #eff2f7;background:var(--surface);
+  }
+  .sheet-foot .btn{height:42px;min-width:76px}
+  .sheet-note{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+
+  /* Site form */
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field-label{font-size:12.5px;font-weight:800;color:#39445a}
+  .field-label em{color:#e03131;font-style:normal}
+  .field-label .hint{font-weight:500;color:var(--muted);margin-left:3px}
+  .field input[type="text"], .field select{
+    width:100%;height:44px;border:1.5px solid #dbe1ec;border-radius:12px;
+    padding:0 12px;font-size:15px;background:#fff;outline:none;
+    -webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field select{
+    padding-right:30px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b7689' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;background-size:17px;
+  }
+  .field input:focus, .field select:focus{border-color:#8ba0ff;box-shadow:0 0 0 3px rgba(76,110,245,.14)}
+  .field input::placeholder{color:#a5aebf}
+  .field-row{display:flex;gap:10px;align-items:flex-end}
+  .field-row .field{flex:1}
+  .fav-box{
+    flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;
+    border:1.5px solid #dbe1ec;border-radius:12px;font-size:13.5px;font-weight:800;
+    color:#39445a;cursor:pointer;white-space:nowrap;user-select:none;
+    transition:background .15s,border-color .15s;
+  }
+  .fav-box input{width:18px;height:18px;margin:0;accent-color:var(--star)}
+  .fav-box:has(input:checked){background:#fff8e6;border-color:#ffd43b;color:#8a5a00}
+  .form-err{
+    margin:0;font-size:13px;font-weight:600;color:#c92a2a;
+    background:#fff0f0;border-radius:10px;padding:8px 11px;
+  }
+
+  /* Category manager */
+  .cat-add{display:flex;gap:7px}
+  .cat-add input{
+    flex:1;min-width:0;height:42px;border:1.5px solid #dbe1ec;border-radius:12px;
+    padding:0 12px;font-size:14.5px;outline:none;
+  }
+  .cat-add input:focus{border-color:#8ba0ff;box-shadow:0 0 0 3px rgba(76,110,245,.14)}
+  .cat-add .btn{height:42px;padding:0 14px;font-size:13.5px}
+  .cat-tip{margin:0;font-size:12px;color:var(--muted)}
+  .cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .cat-row{
+    display:flex;align-items:center;gap:6px;
+    border:1px solid var(--line);border-radius:13px;background:#fff;
+    padding:7px 7px 7px 12px;min-height:48px;
+  }
+  .cat-row .cat-name{flex:1;min-width:0;font-size:14.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cat-row .cat-count{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:600}
+  .cat-tools{display:flex;gap:2px;flex:none}
+  .cat-tools button{
+    width:32px;height:32px;border:0;border-radius:9px;background:#f2f5f9;
+    color:#4a5568;font-size:13px;display:grid;place-items:center;
+  }
+  .cat-tools button:hover:not(:disabled){background:#e7ecf4}
+  .cat-tools button:disabled{opacity:.32;cursor:default}
+  .cat-tools button.danger:hover:not(:disabled){background:#fdecec;color:var(--danger)}
+  .cat-rename-row{flex:1;min-width:0;display:flex;gap:5px;align-items:center}
+  .cat-rename-input{
+    flex:1;min-width:0;height:34px;border:1.5px solid #9db0ff;border-radius:9px;
+    padding:0 9px;font-size:14px;outline:none;box-shadow:0 0 0 3px rgba(76,110,245,.12);
+  }
+  .cat-rename-row button{
+    flex:none;height:34px;padding:0 9px;border:0;border-radius:9px;
+    font-size:12.5px;font-weight:800;background:#f2f5f9;color:#39445a;
+  }
+  .cat-rename-row button.save{background:var(--primary);color:#fff}
+
+  /* Backup menu */
+  .menu-row{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;
+    transition:border-color .15s,background .15s;
+  }
+  .menu-row:hover{border-color:#c3cffd;background:#fafbff}
+  .menu-row .mi{flex:none;width:26px;text-align:center;font-size:19px}
+  .menu-row .mt{min-width:0}
+  .menu-row b{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+  .menu-row small{display:block;margin-top:1px;font-size:12px;color:var(--muted);line-height:1.4}
+  .menu-row.danger b{color:var(--danger)}
+  .menu-row.danger:hover{background:#fff6f6;border-color:#ffc9c9}
+
+  /* Confirm dialog */
+  .confirm-box{
+    background:#fff;border-radius:18px;width:min(350px,100%);
+    padding:20px 20px 14px;box-shadow:0 20px 50px rgba(15,23,42,.28);
+    animation:pop .16s ease;
+  }
+  .confirm-box h3{margin:0 0 6px;font-size:16.5px;font-weight:800}
+  .confirm-box p{margin:0;font-size:13.5px;color:#475467;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+  .confirm-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .confirm-actions .btn{height:40px;min-width:72px;padding:0 14px;font-size:13.5px}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#1c2538;color:#fff;font-size:13.5px;font-weight:700;
+    padding:10px 16px;border-radius:999px;z-index:90;
+    max-width:calc(100vw - 28px);text-align:center;line-height:1.4;
+    box-shadow:0 10px 30px rgba(0,0,0,.24);
+    transition:opacity .2s,transform .2s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <div class="bar-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔗</div>
+        <div class="brand-text">
+          <h1>입시·진로 사이트 모음</h1>
+          <p class="brand-sub">아이 입시·진로 사이트를 한곳에 · 내 기기에 자동 저장</p>
+        </div>
+      </div>
+      <button id="btnAdd" class="btn btn-primary" type="button" aria-label="사이트 추가">＋ <span class="btn-long">사이트 </span>추가</button>
+    </div>
+
+    <div class="bar-search">
+      <label class="search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="이름·주소·메모·태그 검색" autocomplete="off" aria-label="사이트 검색">
+        <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </label>
+      <select id="sortSelect" class="select-sort" aria-label="정렬 방식">
+        <option value="fav">⭐ 즐겨찾기 우선</option>
+        <option value="recent">최근 추가순</option>
+        <option value="name">이름순</option>
+      </select>
+    </div>
+
+    <nav id="tabs" class="tabs" role="tablist" aria-label="카테고리"></nav>
+
+    <div class="meta-row">
+      <span id="countInfo" class="count-info"></span>
+      <div class="meta-links">
+        <button id="btnCats" class="link-btn" type="button">🏷️ 카테고리 관리</button>
+        <button id="btnBackup" class="link-btn" type="button">💾 백업·복원</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden></div>
+</main>
+
+<footer class="wrap foot">
+  <b>이 브라우저(localStorage)에만 저장</b>돼요 · 외부 서버로 보내지 않아요<br>
+  기기를 바꾸거나 브라우저를 정리하기 전에는 ‘💾 백업·복원’에서 JSON으로 내보내 두세요.
+</footer>
+
+<!-- 사이트 추가/수정 -->
+<div class="overlay" id="siteModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="siteModalTitle">
+    <div class="sheet-head">
+      <h2 id="siteModalTitle">사이트 추가</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="siteForm" novalidate>
+      <div class="sheet-body">
+        <label class="field">
+          <span class="field-label">이름 <em>*</em></span>
+          <input id="fName" type="text" maxlength="80" placeholder="예: 대구광역시교육청" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">주소 (URL) <em>*</em> <span class="hint">https://는 자동으로 붙여요</span></span>
+          <input id="fUrl" type="text" inputmode="url" maxlength="500" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">카테고리</span>
+            <select id="fCat"></select>
+          </label>
+          <label class="fav-box" for="fFav">
+            <input type="checkbox" id="fFav">
+            <span>★ 즐겨찾기</span>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">한 줄 메모</span>
+          <input id="fMemo" type="text" maxlength="120" placeholder="어떤 자료가 있는지 짧게" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">태그 <span class="hint">쉼표로 구분 · 선택</span></span>
+          <input id="fTags" type="text" maxlength="160" placeholder="예: 대구, 고입전형" autocomplete="off">
+        </label>
+        <p id="formErr" class="form-err" role="alert" hidden></p>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" data-close>취소</button>
+        <button type="submit" class="btn btn-primary" id="fSubmit">추가</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 카테고리 관리 -->
+<div class="overlay" id="catModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <div class="sheet-head">
+      <h2 id="catModalTitle">🏷️ 카테고리 관리</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <form id="catAddForm" class="cat-add" novalidate>
+        <input id="newCatName" type="text" maxlength="20" placeholder="새 카테고리 이름" autocomplete="off" aria-label="새 카테고리 이름">
+        <button type="submit" class="btn btn-primary">추가</button>
+      </form>
+      <p class="cat-tip">▲ ▼ 로 탭 순서를 바꾸고, ✏️ 로 이름을 바꾸고, 🗑 으로 삭제해요. 삭제한 카테고리의 사이트는 ‘기타’로 옮겨져요.</p>
+      <ul id="catList" class="cat-list"></ul>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 백업·복원 -->
+<div class="overlay" id="backupModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="sheet-head">
+      <h2 id="backupModalTitle">💾 백업·복원</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-note">목록은 이 브라우저에만 저장돼요. 기기를 옮기거나 브라우저를 정리하기 전에 JSON 파일로 내보내 두면 언제든 되살릴 수 있어요.</p>
+      <button id="btnExport" class="menu-row" type="button">
+        <span class="mi" aria-hidden="true">⬇️</span>
+        <span class="mt"><b>JSON 내보내기 (백업)</b><small>지금 목록을 파일 하나로 내려받아요</small></span>
+      </button>
+      <button id="btnImport" class="menu-row" type="button">
+        <span class="mi" aria-hidden="true">⬆️</span>
+        <span class="mt"><b>JSON 가져오기 (복원)</b><small>내보내 둔 백업 파일로 목록을 바꿔요</small></span>
+      </button>
+      <button id="btnReset" class="menu-row danger" type="button">
+        <span class="mi" aria-hidden="true">↺</span>
+        <span class="mt"><b>기본 목록으로 초기화</b><small>처음 들어 있는 기본 사이트로 되돌려요</small></span>
+      </button>
+      <input id="fileInput" type="file" accept="application/json,.json" hidden aria-hidden="true" tabindex="-1">
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 확인 대화상자 -->
+<div class="overlay confirm" id="confirmOverlay" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <h3 id="confirmTitle">확인</h3>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ghost" id="confirmCancel">취소</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">삭제</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ─────────────────────────────────────────────
+     기본 데이터 — 카테고리 순서: 고입 · 대입 · 주제탐구 · 수행평가 · 독서활동 · 기타
+     ───────────────────────────────────────────── */
+  var STORAGE_KEY = 'admission-links:v1';
+  var APP_TAG = 'admission-links';
+  var TINTS = ['indigo','blue','teal','violet','orange','slate','rose','green','cyan','gold'];
+
+  var DEFAULT_CATEGORIES = ['고입','대입','주제탐구','수행평가','독서활동','기타'];
+
+  // [이름, 주소, 카테고리, 한 줄 메모, [태그...]]
+  var DEFAULT_SITES = [
+    // 고입
+    ['대구광역시교육청', 'https://www.dge.go.kr', '고입', '고입 전형 기본계획·학교별 안내', ['대구','고입전형']],
+    ['학교알리미', 'https://www.schoolinfo.go.kr', '고입', '학교별 학업·특색·충원율 공시', ['공시','학교비교']],
+    ['고입정보포털', 'https://www.hischool.go.kr', '고입', '고입 전형·학교 선택 정보 한눈에', ['전형','학교정보']],
+    ['수성구 입시 설명회 정리', 'https://taetae9595.github.io/suseong-briefing/', '고입', '내신·수행평가·학생부 구조 정리', ['대구','수성구','정리']],
+    // 대입
+    ['대입정보포털 어디가', 'https://www.adiga.kr', '대입', '대학·학과 정보와 입시 결과', ['입시','학과']],
+    ['한국대학교육협의회', 'https://www.kcue.or.kr', '대입', '대입 전형 자료·대학 정보', ['대입전형']],
+    ['EBSi', 'https://www.ebsi.co.kr', '대입', '수능·모의고사 강의와 기출 자료', ['수능','강의']],
+    ['대학알리미', 'https://www.academyinfo.go.kr', '대입', '대학 공시 지표 비교', ['공시','대학비교']],
+    // 주제탐구
+    ['사이언스올', 'https://www.scienceall.com', '주제탐구', '과학 탐구 자료·실험·질문', ['과학']],
+    ['국립중앙과학관', 'https://www.science.go.kr', '주제탐구', '전시·교육 프로그램·탐구 자료', ['과학','체험']],
+    ['KCI 한국학술지인용색인', 'https://www.kci.go.kr', '주제탐구', '논문 검색·주제 자료 조사', ['논문']],
+    ['RISS', 'https://www.riss.kr', '주제탐구', '학술논문·보고서 검색', ['논문','보고서']],
+    // 수행평가
+    ['에듀넷 티-클리어', 'https://www.edunet.net', '수행평가', '교과별 평가·학습 자료', ['학습자료']],
+    ['국가법령정보센터', 'https://www.law.go.kr', '수행평가', '법령·조례 원문 확인', ['법령']],
+    ['통계청 KOSIS', 'https://kosis.kr', '수행평가', '국가통계로 과제 자료 조사', ['통계','자료조사']],
+    ['공공데이터포털', 'https://www.data.go.kr', '수행평가', '공공 데이터셋 검색·내려받기', ['데이터']],
+    // 독서활동
+    ['독서로', 'https://read365.edunet.net', '독서활동', '독서교육 통합 플랫폼·독후활동', ['독후활동']],
+    ['국립어린이청소년도서관', 'https://www.nlcy.go.kr', '독서활동', '청소년 추천도서·독서 프로그램', ['추천도서']],
+    ['도서관 정보나루', 'https://www.data4library.kr', '독서활동', '도서관 도서·대출 통계', ['도서관']],
+    ['우리동네 책찾기', 'https://winterbear1230.github.io/books/', '독서활동', '가까운 도서관 소장·대출 여부', ['도서관','대구']],
+    // 기타
+    ['커리어넷', 'https://www.career.go.kr', '기타', '학과·직업 정보 참고', ['학과','직업']],
+    ['나이스 학생·학부모서비스', 'https://www.neis.go.kr', '기타', '학교 생활기록·성적 확인', ['학부모']]
+  ];
+
+  /* ── 유틸 ── */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function uid(){
+    return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function defaultState(){
+    return {
+      version: 1,
+      categories: DEFAULT_CATEGORIES.slice(),
+      sites: DEFAULT_SITES.map(function(d, i){
+        return {
+          id: 'd' + (i + 1),
+          name: d[0], url: d[1], cat: d[2],
+          memo: d[3] || '', tags: (d[4] || []).slice(),
+          fav: false, createdAt: i + 1
+        };
+      })
+    };
+  }
+
+  function normalizeUrl(input){
+    var s = String(input == null ? '' : input).trim();
+    if(!s) return '';
+    if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)) s = 'https://' + s;
+    try {
+      var u = new URL(s);
+      if(u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      if(!u.hostname || u.hostname.indexOf('.') === -1) return '';
+      var href = u.href;
+      if(u.pathname === '/' && !u.search && !u.hash) href = u.origin;
+      return href;
+    } catch(e){
+      return '';
+    }
+  }
+
+  function hostOf(url){
+    try { return new URL(url).hostname.replace(/^www\./, ''); }
+    catch(e){ return url; }
+  }
+
+  function parseTags(v){
+    var arr = String(v || '').split(/[,\n]/).map(function(t){
+      return t.trim().replace(/^#+/, '').trim();
+    }).filter(Boolean);
+    var out = [];
+    for(var i = 0; i < arr.length; i++){ if(out.indexOf(arr[i]) === -1) out.push(arr[i]); }
+    return out.slice(0, 10);
+  }
+
+  // 저장 데이터 / 가져온 백업 공통 정리
+  function normalizeData(raw){
+    var cats = [];
+    var siteArr = null;
+    if(Array.isArray(raw)){
+      siteArr = raw;
+    } else if(raw && typeof raw === 'object'){
+      if(Array.isArray(raw.categories)){
+        raw.categories.forEach(function(c){
+          var n = typeof c === 'string' ? c : (c && typeof c.name === 'string' ? c.name : '');
+          var t = String(n).trim().slice(0, 30);
+          if(t && cats.indexOf(t) === -1) cats.push(t);
+        });
+      }
+      if(Array.isArray(raw.sites)) siteArr = raw.sites;
+    }
+    if(!siteArr) return null;
+
+    var sites = [];
+    var seen = {};
+    var auto = 1;
+    siteArr.forEach(function(rs){
+      if(!rs || typeof rs !== 'object') return;
+      var name = String(rs.name == null ? '' : rs.name).trim().slice(0, 80);
+      var url = normalizeUrl(rs.url);
+      if(!name || !url) return;
+      var cat = String(rs.cat != null ? rs.cat : (rs.category != null ? rs.category : '')).trim().slice(0, 30);
+      if(cat && cats.indexOf(cat) === -1) cats.push(cat);
+      var memo = String(rs.memo == null ? '' : rs.memo).replace(/\s+/g, ' ').trim().slice(0, 160);
+      var tags = [];
+      if(Array.isArray(rs.tags)){
+        tags = rs.tags.map(function(t){ return String(t).trim().replace(/^#+/, '').trim(); }).filter(Boolean);
+      } else if(typeof rs.tags === 'string'){
+        tags = parseTags(rs.tags);
+      }
+      var uniq = [];
+      tags.forEach(function(t){ if(uniq.indexOf(t) === -1) uniq.push(t.slice(0, 30)); });
+      var id = (typeof rs.id === 'string' && rs.id) ? rs.id : (uid() + '_' + auto);
+      if(seen[id]) id = uid() + '_' + auto;
+      seen[id] = true;
+      var created = Number(rs.createdAt);
+      if(!isFinite(created) || created <= 0) created = Date.now() + auto;
+      auto++;
+      sites.push({
+        id: id, name: name, url: url, cat: cat, memo: memo,
+        tags: uniq.slice(0, 10), fav: !!rs.fav, createdAt: created
+      });
+    });
+
+    if(!cats.length) cats = ['기타'];
+    sites.forEach(function(s){
+      if(!s.cat || cats.indexOf(s.cat) === -1){
+        s.cat = cats.indexOf('기타') !== -1 ? '기타' : cats[0];
+      }
+    });
+    return { version: 1, categories: cats, sites: sites };
+  }
+
+  /* ── 상태 ── */
+  function loadState(){
+    var raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch(e){ return defaultState(); }
+    if(!raw) return defaultState();
+    try {
+      var d = normalizeData(JSON.parse(raw));
+      if(d) return d;
+    } catch(e){}
+    return defaultState();
+  }
+
+  function saveState(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ showToast('브라우저 저장 공간을 쓸 수 없어 저장이 안 될 수 있어요'); }
+  }
+
+  var state = loadState();
+  var view = { tab: 'all', q: '', sort: 'fav' };
+  var editingId = null;
+  var editingCat = null;
+  var confirmCb = null;
+  var toastTimer = null;
+
+  /* ── 엘리먼트 ── */
+  var el = {
+    tabs: $('#tabs'), grid: $('#grid'), empty: $('#empty'),
+    countInfo: $('#countInfo'), searchInput: $('#searchInput'), searchClear: $('#searchClear'),
+    sortSelect: $('#sortSelect'), btnAdd: $('#btnAdd'), btnCats: $('#btnCats'), btnBackup: $('#btnBackup'),
+    siteModal: $('#siteModal'), catModal: $('#catModal'), backupModal: $('#backupModal'),
+    confirmOverlay: $('#confirmOverlay'), toast: $('#toast'),
+    fileInput: $('#fileInput')
+  };
+
+  /* ── 오버레이 공통 ── */
+  function syncBodyLock(){
+    var anyOpen = !!document.querySelector('.overlay:not([hidden])');
+    document.body.classList.toggle('no-scroll', anyOpen);
+  }
+
+  function openOverlay(ov){
+    ov._prevFocus = document.activeElement;
+    ov.hidden = false;
+    syncBodyLock();
+  }
+
+  function closeOverlay(ov){
+    if(ov.hidden) return;
+    ov.hidden = true;
+    syncBodyLock();
+    if(ov._prevFocus && typeof ov._prevFocus.focus === 'function'){
+      try { ov._prevFocus.focus(); } catch(e){}
+    }
+  }
+
+  // 확인 대화상자 (Promise<boolean>)
+  function askConfirm(opts){
+    return new Promise(function(resolve){
+      confirmCb = resolve;
+      $('#confirmTitle').textContent = opts.title || '확인';
+      $('#confirmMsg').textContent = opts.message || '';
+      var okBtn = $('#confirmOk');
+      okBtn.textContent = opts.okText || '확인';
+      okBtn.className = 'btn ' + (opts.danger === false ? 'btn-primary' : 'btn-danger');
+      openOverlay(el.confirmOverlay);
+      setTimeout(function(){
+        try { (opts.danger === false ? okBtn : $('#confirmCancel')).focus(); } catch(e){}
+      }, 30);
+    });
+  }
+
+  function resolveConfirm(val){
+    if(!confirmCb) return;
+    var cb = confirmCb;
+    confirmCb = null;
+    closeOverlay(el.confirmOverlay);
+    cb(val);
+  }
+  $('#confirmOk').addEventListener('click', function(){ resolveConfirm(true); });
+  $('#confirmCancel').addEventListener('click', function(){ resolveConfirm(false); });
+
+  /* ── 토스트 ── */
+  function showToast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 렌더: 탭 ── */
+  function tabValueFor(cat){ return 'cat:' + encodeURIComponent(cat); }
+  function activeCat(){
+    return view.tab.indexOf('cat:') === 0 ? decodeURIComponent(view.tab.slice(4)) : null;
+  }
+  function tabLabel(){
+    if(view.tab === 'all') return '전체';
+    if(view.tab === 'fav') return '즐겨찾기';
+    return decodeURIComponent(view.tab.slice(4));
+  }
+
+  function renderTabs(){
+    var favCount = state.sites.filter(function(s){ return s.fav; }).length;
+    var html = '';
+    html += tabHtml('all', '전체', state.sites.length, view.tab === 'all');
+    html += tabHtml('fav', '⭐ 즐겨찾기', favCount, view.tab === 'fav');
+    state.categories.forEach(function(c){
+      var n = state.sites.filter(function(s){ return s.cat === c; }).length;
+      html += tabHtml(tabValueFor(c), esc(c), n, view.tab === 'cat:' + c);
+    });
+    el.tabs.innerHTML = html;
+  }
+
+  function tabHtml(value, labelHtml, count, active){
+    return '<button type="button" role="tab" class="tab' + (active ? ' active' : '') + '" aria-selected="' + (active ? 'true' : 'false') + '" data-tab="' + esc(value) + '">' +
+      labelHtml + '<span class="cnt">' + count + '</span></button>';
+  }
+
+  el.tabs.addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if(!b) return;
+    var v = b.getAttribute('data-tab');
+    view.tab = v.indexOf('cat:') === 0 ? 'cat:' + decodeURIComponent(v.slice(4)) : v;
+    renderTabs();
+    renderList();
+  });
+
+  /* ── 렌더: 목록 ── */
+  function tintFor(cat){
+    var i = state.categories.indexOf(cat);
+    if(i < 0) return 'slate';
+    return TINTS[i % TINTS.length];
+  }
+
+  function visibleSites(){
+    var list = state.sites.filter(function(s){
+      if(view.tab === 'fav') return s.fav;
+      if(view.tab.indexOf('cat:') === 0) return s.cat === decodeURIComponent(view.tab.slice(4));
+      return true;
+    });
+    var q = view.q.trim().toLowerCase();
+    if(q){
+      var terms = q.split(/\s+/).filter(Boolean);
+      list = list.filter(function(s){
+        var hay = [s.name, s.url, hostOf(s.url), s.memo || '', (s.tags || []).map(function(t){ return '#' + t; }).join(' '), s.cat].join(' ').toLowerCase();
+        return terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      });
+    }
+    if(view.sort === 'name'){
+      list.sort(function(a, b){ return a.name.localeCompare(b.name, 'ko'); });
+    } else if(view.sort === 'recent'){
+      list.sort(function(a, b){ return (b.createdAt - a.createdAt) || a.name.localeCompare(b.name, 'ko'); });
+    } else {
+      list.sort(function(a, b){ return (Number(b.fav) - Number(a.fav)) || (a.createdAt - b.createdAt); });
+    }
+    return list;
+  }
+
+  function renderList(){
+    var list = visibleSites();
+    var q = view.q.trim();
+    var info;
+    if(q) info = '검색 결과 ' + list.length + '곳';
+    else if(view.tab === 'all') info = '사이트 ' + state.sites.length + '곳 · 즐겨찾기 ' + state.sites.filter(function(s){ return s.fav; }).length + '곳';
+    else info = tabLabel() + ' ' + list.length + '곳';
+    el.countInfo.textContent = info;
+    el.sortSelect.value = view.sort;
+
+    if(list.length){
+      el.grid.innerHTML = list.map(cardHtml).join('');
+      el.grid.hidden = false;
+      el.empty.hidden = true;
+    } else {
+      el.grid.innerHTML = '';
+      el.grid.hidden = true;
+      el.empty.hidden = false;
+      renderEmpty(q);
+    }
+  }
+
+  function cardHtml(s){
+    var tint = tintFor(s.cat);
+    var ch = Array.from(s.name.trim())[0] || '•';
+    var memo = s.memo ? '<p class="site-memo">' + esc(s.memo) + '</p>' : '';
+    var tags = (s.tags || []).length
+      ? '<div class="tags">' + s.tags.map(function(t){ return '<span class="tag">#' + esc(t) + '</span>'; }).join('') + '</div>'
+      : '';
+    return '<article class="card' + (s.fav ? ' is-fav' : '') + '" data-id="' + esc(s.id) + '">' +
+      '<div class="card-head">' +
+        '<a class="site-main" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">' +
+          '<span class="site-icon tint-' + tint + '" aria-hidden="true">' + esc(ch) + '</span>' +
+          '<span class="site-text">' +
+            '<span class="site-name">' + esc(s.name) + '</span>' +
+            '<span class="site-host">' + esc(hostOf(s.url)) + '</span>' +
+          '</span>' +
+        '</a>' +
+        '<button type="button" class="star-btn" data-act="fav" aria-pressed="' + (s.fav ? 'true' : 'false') + '" aria-label="' + esc(s.name) + ' 즐겨찾기" title="즐겨찾기">' + (s.fav ? '★' : '☆') + '</button>' +
+      '</div>' +
+      memo + tags +
+      '<div class="card-foot">' +
+        '<span class="badge tint-' + tint + '">' + esc(s.cat) + '</span>' +
+        '<span class="foot-actions">' +
+          '<a class="chip-btn go" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">열기 ↗</a>' +
+          '<button type="button" class="chip-btn" data-act="edit">✏️ 수정</button>' +
+          '<button type="button" class="chip-btn danger" data-act="del">🗑 삭제</button>' +
+        '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderEmpty(q){
+    var hasAny = state.sites.length > 0;
+    var icon, title, text, actions = '';
+    if(!hasAny){
+      icon = '🔗'; title = '아직 사이트가 없어요'; text = '‘＋ 추가’로 첫 사이트를 넣어 보세요.';
+      actions = '<button type="button" class="btn btn-primary" data-empty-act="add">＋ 사이트 추가</button>';
+    } else if(q){
+      icon = '🔍'; title = '검색 결과가 없어요'; text = '‘' + esc(q) + '’와 맞는 사이트를 찾지 못했어요. 다른 검색어를 입력해 보세요.';
+      actions = '<button type="button" class="btn btn-ghost" data-empty-act="clearq">검색어 지우기</button>';
+    } else if(view.tab === 'fav'){
+      icon = '⭐'; title = '즐겨찾기가 비어 있어요'; text = '카드의 ☆를 눌러 자주 쓰는 사이트를 모아 두세요.';
+    } else if(view.tab.indexOf('cat:') === 0){
+      icon = '🏷️'; title = '‘' + esc(decodeURIComponent(view.tab.slice(4))) + '’에 사이트가 없어요'; text = '이 카테고리에 첫 사이트를 추가해 보세요.';
+      actions = '<button type="button" class="btn btn-primary" data-empty-act="add">＋ 사이트 추가</button>';
+    }
+    el.empty.innerHTML = '<div class="e-ico" aria-hidden="true">' + icon + '</div><h3>' + title + '</h3><p>' + text + '</p>' + actions;
+  }
+
+  /* ── 카드 동작 ── */
+  el.grid.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var card = btn.closest('.card');
+    if(!card) return;
+    var id = card.getAttribute('data-id');
+    var site = null;
+    for(var i = 0; i < state.sites.length; i++){ if(state.sites[i].id === id){ site = state.sites[i]; break; } }
+    if(!site) return;
+    var act = btn.getAttribute('data-act');
+
+    if(act === 'fav'){
+      site.fav = !site.fav;
+      saveState();
+      renderTabs();
+      renderList();
+    } else if(act === 'edit'){
+      openSiteModal(site);
+    } else if(act === 'del'){
+      askConfirm({
+        title: '사이트 삭제',
+        message: '‘' + site.name + '’ 사이트를 삭제할까요?\n삭제하면 되돌릴 수 없어요.',
+        okText: '삭제'
+      }).then(function(ok){
+        if(!ok) return;
+        state.sites = state.sites.filter(function(x){ return x.id !== id; });
+        saveState();
+        renderTabs();
+        renderList();
+        showToast('사이트를 삭제했어요');
+      });
+    }
+  });
+
+  el.empty.addEventListener('click', function(e){
+    var b = e.target.closest('[data-empty-act]');
+    if(!b) return;
+    if(b.getAttribute('data-empty-act') === 'clearq'){
+      setSearch('');
+      el.searchInput.focus();
+    } else {
+      openSiteModal(null);
+    }
+  });
+
+  /* ── 검색 · 정렬 ── */
+  function setSearch(v){
+    view.q = v;
+    el.searchInput.value = v;
+    el.searchClear.hidden = !v;
+    renderList();
+  }
+
+  el.searchInput.addEventListener('input', function(){
+    view.q = el.searchInput.value;
+    el.searchClear.hidden = !view.q;
+    renderList();
+  });
+  el.searchClear.addEventListener('click', function(){
+    setSearch('');
+    el.searchInput.focus();
+  });
+  el.sortSelect.addEventListener('change', function(){
+    view.sort = el.sortSelect.value;
+    renderList();
+  });
+
+  /* ── 사이트 추가/수정 모달 ── */
+  function defaultCatForNew(){
+    var c = activeCat();
+    if(c && state.categories.indexOf(c) !== -1) return c;
+    return state.categories[0] || '기타';
+  }
+
+  function renderCatOptions(selected){
+    var sel = $('#fCat');
+    sel.innerHTML = state.categories.map(function(c){
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join('');
+    if(selected && state.categories.indexOf(selected) !== -1) sel.value = selected;
+    else sel.selectedIndex = 0;
+  }
+
+  function showFormErr(msg){
+    var p = $('#formErr');
+    p.textContent = msg;
+    p.hidden = false;
+    if(p.scrollIntoView) p.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openSiteModal(site){
+    editingId = site ? site.id : null;
+    $('#siteModalTitle').textContent = site ? '사이트 수정' : '사이트 추가';
+    $('#fSubmit').textContent = site ? '저장' : '추가';
+    renderCatOptions(site ? site.cat : defaultCatForNew());
+    $('#fName').value = site ? site.name : '';
+    $('#fUrl').value = site ? site.url : '';
+    $('#fMemo').value = site ? (site.memo || '') : '';
+    $('#fTags').value = site ? (site.tags || []).join(', ') : '';
+    $('#fFav').checked = site ? !!site.fav : false;
+    $('#formErr').hidden = true;
+    $('#formErr').textContent = '';
+    openOverlay(el.siteModal);
+    setTimeout(function(){ try { $('#fName').focus(); } catch(e){} }, 30);
+  }
+
+  $('#siteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#fName').value.trim().replace(/\s+/g, ' ');
+    var rawUrl = $('#fUrl').value.trim();
+    var url = normalizeUrl(rawUrl);
+    var cat = $('#fCat').value;
+    var memo = $('#fMemo').value.replace(/\s+/g, ' ').trim();
+    var tags = parseTags($('#fTags').value);
+    var fav = $('#fFav').checked;
+
+    if(!name){ showFormErr('사이트 이름을 입력해 주세요.'); $('#fName').focus(); return; }
+    if(!rawUrl){ showFormErr('주소(URL)를 입력해 주세요.'); $('#fUrl').focus(); return; }
+    if(!url){ showFormErr('주소 형식이 올바르지 않아요. 예: https://example.com'); $('#fUrl').focus(); return; }
+    if(state.categories.indexOf(cat) === -1){ showFormErr('카테고리를 선택해 주세요.'); return; }
+
+    var wasEdit = !!editingId;
+    var oldCat = null;
+    if(wasEdit){
+      var s = null;
+      for(var i = 0; i < state.sites.length; i++){ if(state.sites[i].id === editingId){ s = state.sites[i]; break; } }
+      if(!s){ showFormErr('수정할 사이트를 찾지 못했어요.'); return; }
+      oldCat = s.cat;
+      s.name = name; s.url = url; s.cat = cat; s.memo = memo; s.tags = tags; s.fav = fav;
+    } else {
+      state.sites.push({
+        id: uid(), name: name, url: url, cat: cat, memo: memo,
+        tags: tags, fav: fav, createdAt: Date.now()
+      });
+    }
+
+    saveState();
+    closeOverlay(el.siteModal);
+
+    if(wasEdit){
+      if(view.tab.indexOf('cat:') === 0 && oldCat !== cat && decodeURIComponent(view.tab.slice(4)) === oldCat){
+        view.tab = 'cat:' + cat;
+      }
+      view.sort = el.sortSelect.value;
+      renderTabs();
+      renderList();
+      showToast('사이트를 수정했어요');
+    } else {
+      // 새 사이트가 바로 보이도록 검색어를 지우고 해당 카테고리 탭으로 이동
+      view.q = '';
+      el.searchInput.value = '';
+      el.searchClear.hidden = true;
+      view.tab = 'cat:' + cat;
+      renderTabs();
+      renderList();
+      showToast('사이트를 추가했어요');
+    }
+    editingId = null;
+  });
+
+  /* ── 카테고리 관리 ── */
+  function renderCatList(){
+    var ul = $('#catList');
+    var total = state.categories.length;
+    ul.innerHTML = state.categories.map(function(c, i){
+      var count = state.sites.filter(function(s){ return s.cat === c; }).length;
+      if(editingCat === c){
+        return '<li class="cat-row" data-cat="' + esc(c) + '">' +
+          '<div class="cat-rename-row">' +
+            '<input type="text" class="cat-rename-input" value="' + esc(c) + '" maxlength="20" aria-label="카테고리 이름">' +
+            '<button type="button" class="save" data-catact="rename-save">저장</button>' +
+            '<button type="button" data-catact="rename-cancel">취소</button>' +
+          '</div>' +
+        '</li>';
+      }
+      return '<li class="cat-row" data-cat="' + esc(c) + '">' +
+        '<span class="cat-name">' + esc(c) + '</span>' +
+        '<span class="cat-count">' + count + '곳</span>' +
+        '<span class="cat-tools">' +
+          '<button type="button" data-catact="up" aria-label="' + esc(c) + ' 위로 이동" title="위로" ' + (i === 0 ? 'disabled' : '') + '>▲</button>' +
+          '<button type="button" data-catact="down" aria-label="' + esc(c) + ' 아래로 이동" title="아래로" ' + (i === total - 1 ? 'disabled' : '') + '>▼</button>' +
+          '<button type="button" data-catact="rename" aria-label="' + esc(c) + ' 이름 변경" title="이름 변경">✏️</button>' +
+          '<button type="button" data-catact="del" class="danger" aria-label="' + esc(c) + ' 삭제" title="삭제">🗑</button>' +
+        '</span>' +
+      '</li>';
+    }).join('');
+    if(editingCat){
+      var inp = ul.querySelector('.cat-rename-input');
+      if(inp){ try { inp.focus(); inp.select(); } catch(e){} }
+    }
+  }
+
+  el.btnCats.addEventListener('click', function(){
+    editingCat = null;
+    $('#newCatName').value = '';
+    renderCatList();
+    openOverlay(el.catModal);
+  });
+
+  $('#catAddForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var inp = $('#newCatName');
+    var name = inp.value.trim().replace(/\s+/g, ' ');
+    if(!name){ showToast('카테고리 이름을 입력해 주세요'); inp.focus(); return; }
+    if(name.length > 20){ showToast('카테고리 이름은 20자까지 가능해요'); return; }
+    var dup = state.categories.some(function(c){ return c.toLowerCase() === name.toLowerCase(); });
+    if(dup){ showToast('이미 있는 카테고리예요'); inp.focus(); return; }
+    state.categories.push(name);
+    inp.value = '';
+    saveState();
+    renderTabs();
+    renderList();
+    renderCatList();
+    showToast('‘' + name + '’ 카테고리를 추가했어요');
+    inp.focus();
+  });
+
+  $('#catList').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-catact]');
+    if(!btn) return;
+    var row = btn.closest('.cat-row');
+    if(!row) return;
+    var cat = row.getAttribute('data-cat');
+    var act = btn.getAttribute('data-catact');
+    var idx = state.categories.indexOf(cat);
+    if(idx < 0) return;
+
+    if(act === 'up' && idx > 0){
+      var t1 = state.categories[idx - 1];
+      state.categories[idx - 1] = state.categories[idx];
+      state.categories[idx] = t1;
+      saveState(); renderTabs(); renderList(); renderCatList();
+    } else if(act === 'down' && idx < state.categories.length - 1){
+      var t2 = state.categories[idx + 1];
+      state.categories[idx + 1] = state.categories[idx];
+      state.categories[idx] = t2;
+      saveState(); renderTabs(); renderList(); renderCatList();
+    } else if(act === 'rename'){
+      editingCat = cat;
+      renderCatList();
+    } else if(act === 'rename-cancel'){
+      editingCat = null;
+      renderCatList();
+    } else if(act === 'rename-save'){
+      var inp = row.querySelector('.cat-rename-input');
+      if(!inp) return;
+      var name = inp.value.trim().replace(/\s+/g, ' ');
+      if(!name){ showToast('카테고리 이름을 입력해 주세요'); inp.focus(); return; }
+      if(name.length > 20){ showToast('카테고리 이름은 20자까지 가능해요'); inp.focus(); return; }
+      if(name !== cat){
+        var dup = state.categories.some(function(c){ return c.toLowerCase() === name.toLowerCase(); });
+        if(dup){ showToast('이미 있는 카테고리예요'); inp.focus(); return; }
+        state.categories[idx] = name;
+        state.sites.forEach(function(s){ if(s.cat === cat) s.cat = name; });
+        if(view.tab === 'cat:' + cat) view.tab = 'cat:' + name;
+        saveState();
+        renderTabs();
+        renderList();
+        showToast('카테고리 이름을 바꿨어요');
+      }
+      editingCat = null;
+      renderCatList();
+    } else if(act === 'del'){
+      if(state.categories.length <= 1){
+        showToast('카테고리가 하나뿐이라 삭제할 수 없어요');
+        return;
+      }
+      var count = state.sites.filter(function(s){ return s.cat === cat; }).length;
+      var others = state.categories.filter(function(c){ return c !== cat; });
+      var target = (cat !== '기타' && others.indexOf('기타') !== -1) ? '기타' : others[0];
+      var msg = count
+        ? '‘' + cat + '’ 카테고리를 삭제할까요?\n이 카테고리의 사이트 ' + count + '곳은 ‘' + target + '’로 옮겨집니다.'
+        : '‘' + cat + '’ 카테고리를 삭제할까요?';
+      askConfirm({ title: '카테고리 삭제', message: msg, okText: '삭제' }).then(function(ok){
+        if(!ok) return;
+        state.categories = state.categories.filter(function(c){ return c !== cat; });
+        state.sites.forEach(function(s){ if(s.cat === cat) s.cat = target; });
+        if(view.tab === 'cat:' + cat) view.tab = 'cat:' + target;
+        if(editingCat === cat) editingCat = null;
+        saveState();
+        renderTabs();
+        renderList();
+        renderCatList();
+        showToast('‘' + cat + '’ 카테고리를 삭제했어요');
+      });
+    }
+  });
+
+  $('#catList').addEventListener('keydown', function(e){
+    if(!e.target.classList || !e.target.classList.contains('cat-rename-input')) return;
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var row = e.target.closest('.cat-row');
+      var saveBtn = row && row.querySelector('[data-catact="rename-save"]');
+      if(saveBtn) saveBtn.click();
+    } else if(e.key === 'Escape'){
+      e.stopPropagation();
+      editingCat = null;
+      renderCatList();
+    }
+  });
+
+  /* ── 백업 · 복원 ── */
+  el.btnBackup.addEventListener('click', function(){
+    openOverlay(el.backupModal);
+  });
+
+  function exportJson(){
+    var now = new Date();
+    var pad = function(n){ return String(n).padStart(2, '0'); };
+    var ymd = '' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate());
+    var payload = {
+      app: APP_TAG,
+      version: 1,
+      exportedAt: now.toISOString(),
+      categories: state.categories,
+      sites: state.sites
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'admission-links-backup-' + ymd + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showToast('백업 파일을 내려받았어요 · 사이트 ' + state.sites.length + '곳');
+  }
+
+  $('#btnExport').addEventListener('click', exportJson);
+
+  $('#btnImport').addEventListener('click', function(){
+    el.fileInput.click();
+  });
+
+  el.fileInput.addEventListener('change', function(){
+    var file = el.fileInput.files && el.fileInput.files[0];
+    el.fileInput.value = '';
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var incoming = null;
+      try { incoming = normalizeData(JSON.parse(String(reader.result))); }
+      catch(err){ incoming = null; }
+      if(!incoming){
+        showToast('JSON 파일을 읽을 수 없어요. 이 앱에서 내보낸 백업 파일인지 확인해 주세요.');
+        return;
+      }
+      if(!incoming.sites.length){
+        showToast('가져올 사이트가 없어요');
+        return;
+      }
+      askConfirm({
+        title: '백업 가져오기',
+        message: '사이트 ' + incoming.sites.length + '곳, 카테고리 ' + incoming.categories.length + '개를 불러와\n지금 목록을 바꿀까요?',
+        okText: '가져오기',
+        danger: false
+      }).then(function(ok){
+        if(!ok) return;
+        state = incoming;
+        view = { tab: 'all', q: '', sort: 'fav' };
+        el.searchInput.value = '';
+        el.searchClear.hidden = true;
+        saveState();
+        closeOverlay(el.backupModal);
+        renderTabs();
+        renderList();
+        showToast('가져왔어요 · 사이트 ' + state.sites.length + '곳');
+      });
+    };
+    reader.onerror = function(){
+      showToast('파일을 읽지 못했어요');
+    };
+    reader.readAsText(file);
+  });
+
+  $('#btnReset').addEventListener('click', function(){
+    askConfirm({
+      title: '기본 목록으로 초기화',
+      message: '모든 변경 사항을 지우고 처음 기본 목록(사이트 ' + DEFAULT_SITES.length + '곳)으로 되돌릴까요?\n되돌리면 되돌릴 수 없어요.',
+      okText: '초기화'
+    }).then(function(ok){
+      if(!ok) return;
+      state = defaultState();
+      saveState();
+      view = { tab: 'all', q: '', sort: 'fav' };
+      el.searchInput.value = '';
+      el.searchClear.hidden = true;
+      closeOverlay(el.backupModal);
+      renderTabs();
+      renderList();
+      showToast('기본 목록으로 되돌렸어요');
+    });
+  });
+
+  /* ── 공통 이벤트 ── */
+  el.btnAdd.addEventListener('click', function(){ openSiteModal(null); });
+
+  document.addEventListener('click', function(e){
+    var closeBtn = e.target.closest ? e.target.closest('[data-close]') : null;
+    if(closeBtn){
+      var ov1 = closeBtn.closest('.overlay');
+      if(ov1 && ov1.id !== 'confirmOverlay') closeOverlay(ov1);
+      return;
+    }
+    if(e.target.classList && e.target.classList.contains('overlay')){
+      if(e.target.id === 'confirmOverlay') resolveConfirm(false);
+      else closeOverlay(e.target);
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var open = Array.prototype.slice.call(document.querySelectorAll('.overlay:not([hidden])'));
+      if(open.length){
+        var top = open[open.length - 1];
+        if(top.id === 'confirmOverlay') resolveConfirm(false);
+        else closeOverlay(top);
+      }
+    } else if(e.key === '/' && !isTyping(e.target) && !document.querySelector('.overlay:not([hidden])')){
+      e.preventDefault();
+      el.searchInput.focus();
+    }
+  });
+
+  function isTyping(t){
+    return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  }
+
+  window.addEventListener('storage', function(e){
+    if(e.key === STORAGE_KEY){
+      state = loadState();
+      if(activeCat() && state.categories.indexOf(activeCat()) === -1) view.tab = 'all';
+      renderTabs();
+      renderList();
+    }
+  });
+
+  /* ── 시작 ── */
+  renderTabs();
+  renderList();
+})();
+</script>
+</body>
+</html>
