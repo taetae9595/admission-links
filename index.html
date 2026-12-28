@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4c6ef5">
-<meta name="description" content="입시·진로 관련 사이트를 한곳에 모아 두고 직접 추가·수정·삭제하는 링크 모음. 내 기기 브라우저에만 저장됩니다.">
-<title>입시·진로 사이트 모음</title>
+<meta name="description" content="입시·진로 관련 사이트 모음과 사진·문서를 올리는 정보 게시판. 가족 비밀번호로 잠그고, 게시판은 가족 서버에 함께 저장됩니다.">
+<title>입시·진로 정보</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c6ef5'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M27 37l10-10'/%3E%3Cpath d='M23 41a8 8 0 0 1 0-11l5-5a8 8 0 0 1 11 0'/%3E%3Cpath d='M41 23a8 8 0 0 1 0 11l-5 5a8 8 0 0 1-11 0'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
@@ -358,56 +358,299 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+
+  /* ═══ 잠금 화면 ══════════════════════════════════════════════ */
+  .lock-screen{
+    position:fixed;inset:0;z-index:120;overflow-y:auto;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 18px calc(24px + env(safe-area-inset-bottom));
+    background:linear-gradient(150deg,#4c6ef5 0%,#6741d9 52%,#3b5bdb 100%);
+  }
+  .lock-card{
+    width:100%;max-width:380px;background:#fff;border-radius:24px;
+    padding:30px 24px 22px;box-shadow:0 24px 60px rgba(15,23,42,.34);
+    display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center;
+  }
+  .lock-icon{
+    width:58px;height:58px;margin:0 auto 2px;border-radius:18px;
+    background:linear-gradient(135deg,#4c6ef5,#7048e8);color:#fff;
+    display:grid;place-items:center;font-size:27px;box-shadow:0 10px 22px rgba(76,110,245,.34);
+  }
+  .lock-title{margin:0;font-size:23px;font-weight:900;letter-spacing:-.02em;color:#182136}
+  .lock-sub{margin:-2px 0 8px;font-size:13.5px;color:var(--muted);line-height:1.45}
+  .lock-input{
+    width:100%;height:54px;border:1.5px solid #dbe1ec;border-radius:14px;
+    text-align:center;font-size:22px;font-weight:800;letter-spacing:.32em;
+    outline:none;background:#fff;padding:0 12px;
+  }
+  .lock-input:focus{border-color:#8ba0ff;box-shadow:0 0 0 4px rgba(76,110,245,.16)}
+  .lock-input::placeholder{letter-spacing:0;font-size:15px;font-weight:600;color:#a5aebf}
+  .lock-remember{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:700;color:#4a5568;cursor:pointer;user-select:none;padding:2px 0}
+  .lock-remember input{width:18px;height:18px;margin:0;accent-color:var(--primary)}
+  .lock-err{margin:0;font-size:13px;font-weight:700;color:#c92a2a;background:#fff0f0;border-radius:10px;padding:8px 11px;line-height:1.45}
+  .lock-btn{width:100%;height:50px;font-size:16.5px;border-radius:14px}
+  .lock-hint{margin:2px 0 0;font-size:12px;color:#98a2b3;line-height:1.5}
+  .btn[disabled]{opacity:.62;cursor:default;transform:none !important}
+
+  /* ═══ 메인 탭 ════════════════════════════════════════════════ */
+  .main-tabs{
+    display:flex;gap:4px;background:#e9edf7;border-radius:14px;padding:4px;
+  }
+  .main-tab{
+    flex:1;height:38px;border:0;border-radius:11px;background:transparent;
+    font-size:14px;font-weight:800;color:#5b6579;white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .main-tab.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(16,24,40,.12)}
+  .setup-banner{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    background:#fff8e1;border:1.5px solid #ffe08a;border-radius:12px;
+    padding:9px 12px;font-size:12.5px;color:#7a5600;line-height:1.45;font-weight:600;
+  }
+  .setup-banner a{color:#3b5be0;font-weight:800;text-decoration:none;white-space:nowrap}
+  .view-head{display:flex;flex-direction:column;gap:7px}
+
+  /* ═══ 정보 게시판 ════════════════════════════════════════════ */
+  .usage-info{font-size:12px;font-weight:700;color:#7a8599;white-space:nowrap;padding:4px 2px}
+  .board-list{display:flex;flex-direction:column;gap:11px;padding-top:4px}
+  .post-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px 9px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);
+  }
+  .post-card.is-fav{border-color:#ffe3a3}
+  .post-top{display:flex;align-items:center;gap:7px}
+  .post-date{font-size:12px;color:var(--muted);font-weight:600}
+  .star-chip{
+    margin-left:auto;border:1.5px solid var(--line);background:#fff;color:#8a94a6;
+    border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap;
+  }
+  .star-chip[aria-pressed="true"]{color:#a06a00;background:#fff8e6;border-color:#ffd43b}
+  .post-title{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
+  .post-body{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+  .thumb{
+    position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:#eef1f6;
+    aspect-ratio:1/1;display:grid;place-items:center;cursor:zoom-in;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb-ph{font-size:26px;opacity:.6}
+  .doc-list{display:flex;flex-direction:column;gap:6px}
+  .doc-row{display:flex;gap:5px;align-items:stretch}
+  .doc-main{
+    flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;
+    border:1.5px solid var(--line);background:#fafbff;border-radius:11px;
+    padding:7px 9px;text-decoration:none;
+  }
+  .doc-main:hover{border-color:#c3cffd;background:#f2f5ff}
+  .ext-badge{
+    flex:none;display:inline-grid;place-items:center;min-width:42px;height:26px;padding:0 5px;
+    border-radius:7px;font-size:10.5px;font-weight:900;letter-spacing:.02em;
+  }
+  .doc-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .doc-size{flex:none;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .doc-dl{flex:none;font-size:13px;color:var(--primary)}
+  .doc-view{
+    flex:none;width:38px;border:1.5px solid var(--line);background:#fafbff;border-radius:11px;
+    display:grid;place-items:center;font-size:15px;color:#3b5be0;
+  }
+  .doc-view:hover{border-color:#c3cffd;background:#f2f5ff}
+  .post-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding-top:7px;border-top:1px dashed var(--line);
+  }
+  .post-updated{font-size:11.5px;color:var(--muted)}
+  .board-loading{padding:30px 10px;text-align:center;color:var(--muted);font-size:14px;font-weight:600}
+  .board-setup{
+    text-align:center;padding:26px 16px 28px;margin-top:4px;
+    background:var(--surface);border:1.5px dashed #d3daea;border-radius:18px;color:var(--muted);
+  }
+  .board-setup .e-ico{font-size:30px;margin-bottom:6px}
+  .board-setup h3{margin:0 0 4px;font-size:16px;color:var(--ink)}
+  .board-setup p{margin:0 0 14px;font-size:13.5px;line-height:1.55}
+  .board-setup a{text-decoration:none}
+
+  /* ═══ 글쓰기 첨부 ════════════════════════════════════════════ */
+  .field textarea{
+    width:100%;min-height:96px;border:1.5px solid #dbe1ec;border-radius:12px;
+    padding:10px 12px;font-size:15px;line-height:1.55;background:#fff;outline:none;resize:vertical;
+    font-family:inherit;transition:border-color .15s,box-shadow .15s;
+  }
+  .field textarea:focus{border-color:#8ba0ff;box-shadow:0 0 0 3px rgba(76,110,245,.14)}
+  .field textarea::placeholder{color:#a5aebf}
+  .field input[type="date"]{
+    width:100%;height:44px;border:1.5px solid #dbe1ec;border-radius:12px;
+    padding:0 10px;font-size:14.5px;background:#fff;outline:none;
+  }
+  .field input[type="date"]:focus{border-color:#8ba0ff;box-shadow:0 0 0 3px rgba(76,110,245,.14)}
+  .attach-box{display:flex;flex-direction:column;gap:7px}
+  .pick-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .pick-row .btn{height:38px;padding:0 12px;font-size:13px;border-radius:10px}
+  .pick-row select{
+    flex:1;min-width:150px;height:38px;border:1.5px solid #dbe1ec;border-radius:10px;
+    padding:0 26px 0 9px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;
+    -webkit-appearance:none;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b7689' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;background-size:15px;
+  }
+  .attach-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .attach-empty{font-size:12.5px;color:#98a2b3;padding:8px 2px}
+  .attach-item{
+    display:flex;align-items:center;gap:8px;border:1px solid var(--line);
+    border-radius:11px;padding:6px 7px;background:#fafbff;min-width:0;
+  }
+  .attach-item.has-err{border-color:#ffc9c9;background:#fff5f5}
+  .attach-item.has-err small{color:#c92a2a}
+  .attach-thumb{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none;display:block}
+  .attach-ico{width:38px;height:38px;border-radius:8px;background:#eef1f6;display:grid;place-items:center;font-size:17px;flex:none}
+  .attach-meta{flex:1;min-width:0;display:flex;flex-direction:column}
+  .attach-meta b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .attach-meta small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .attach-remove{
+    flex:none;width:30px;height:30px;border:0;border-radius:8px;background:#eef1f6;color:#5b6579;font-size:12px;
+    display:grid;place-items:center;
+  }
+  .attach-remove:hover{background:#fdecec;color:var(--danger)}
+  .file-note{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  /* ═══ 사진 크게 보기 ═════════════════════════════════════════ */
+  .overlay.lightbox{
+    z-index:85;background:rgba(8,12,22,.93);align-items:stretch;justify-content:stretch;
+    padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .lb-wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+  .lb-top{
+    flex:none;display:flex;align-items:center;gap:8px;
+    padding:calc(10px + env(safe-area-inset-top)) 12px 8px;color:#fff;
+  }
+  .lb-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-btn{
+    flex:none;height:36px;padding:0 12px;border:0;border-radius:10px;
+    background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.26)}
+  .lb-btn[disabled]{opacity:.45}
+  .lb-close{width:36px;padding:0;font-size:15px}
+  .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 8px calc(14px + env(safe-area-inset-bottom));overflow:hidden}
+  #lightboxImg{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 12px 50px rgba(0,0,0,.5)}
+  .lb-msg{color:#c7d0e2;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
 
+<!-- 잠금 화면 -->
+<div id="lockScreen" class="lock-screen" hidden>
+  <form id="lockForm" class="lock-card" novalidate>
+    <div class="lock-icon" aria-hidden="true">🔗</div>
+    <h1 class="lock-title">입시·진로 정보</h1>
+    <p class="lock-sub">가족 전용 공간이에요<br>비밀번호를 입력해 주세요</p>
+    <input id="lockPass" class="lock-input" type="password" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="비밀번호" aria-label="비밀번호">
+    <label class="lock-remember"><input type="checkbox" id="lockRemember"> <span>이 기기에서 기억하기</span></label>
+    <p id="lockErr" class="lock-err" role="alert" hidden></p>
+    <button type="submit" id="lockSubmit" class="btn btn-primary lock-btn">열기</button>
+    <p id="lockHint" class="lock-hint"></p>
+  </form>
+</div>
+
+<div id="appRoot" hidden>
 <header class="header">
   <div class="wrap header-inner">
     <div class="bar-top">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">🔗</div>
         <div class="brand-text">
-          <h1>입시·진로 사이트 모음</h1>
-          <p class="brand-sub">아이 입시·진로 사이트를 한곳에 · 내 기기에 자동 저장</p>
+          <h1>입시·진로 정보</h1>
+          <p class="brand-sub">사이트 모음 · 사진·문서 게시판 · 가족 공유</p>
         </div>
       </div>
       <button id="btnAdd" class="btn btn-primary" type="button" aria-label="사이트 추가">＋ <span class="btn-long">사이트 </span>추가</button>
     </div>
 
-    <div class="bar-search">
-      <label class="search-box">
-        <span class="search-ico" aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="이름·주소·메모·태그 검색" autocomplete="off" aria-label="사이트 검색">
-        <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-      </label>
-      <select id="sortSelect" class="select-sort" aria-label="정렬 방식">
-        <option value="fav">⭐ 즐겨찾기 우선</option>
-        <option value="recent">최근 추가순</option>
-        <option value="name">이름순</option>
-      </select>
+    <nav id="mainTabs" class="main-tabs" role="tablist" aria-label="화면 전환">
+      <button type="button" role="tab" class="main-tab active" data-main="sites" aria-selected="true">🔗 사이트 모음</button>
+      <button type="button" role="tab" class="main-tab" data-main="board" aria-selected="false">📋 정보 게시판</button>
+    </nav>
+
+    <div id="setupBanner" class="setup-banner" hidden>
+      <span>🛠️ 게시판 서버 설정이 아직 안 됐어요. SQL을 한 번 실행하면 사진·문서 게시판이 켜져요.</span>
+      <a href="copy-sql.html" target="_blank" rel="noopener">SQL 복사·실행 안내 →</a>
     </div>
 
-    <nav id="tabs" class="tabs" role="tablist" aria-label="카테고리"></nav>
+    <div id="siteHeader" class="view-head">
+      <div class="bar-search">
+        <label class="search-box">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="이름·주소·메모·태그 검색" autocomplete="off" aria-label="사이트 검색">
+          <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </label>
+        <select id="sortSelect" class="select-sort" aria-label="정렬 방식">
+          <option value="fav">⭐ 즐겨찾기 우선</option>
+          <option value="recent">최근 추가순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
 
-    <div class="meta-row">
-      <span id="countInfo" class="count-info"></span>
-      <div class="meta-links">
-        <button id="btnCats" class="link-btn" type="button">🏷️ 카테고리 관리</button>
-        <button id="btnBackup" class="link-btn" type="button">💾 백업·복원</button>
+      <nav id="tabs" class="tabs" role="tablist" aria-label="카테고리"></nav>
+
+      <div class="meta-row">
+        <span id="countInfo" class="count-info"></span>
+        <div class="meta-links">
+          <button id="btnCats" class="link-btn" type="button">🏷️ 카테고리 관리</button>
+          <button id="btnBackup" class="link-btn" type="button">💾 백업·복원</button>
+          <button id="btnLockSite" class="link-btn" type="button">🔒 잠금</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="boardHeader" class="view-head" hidden>
+      <div class="bar-search">
+        <label class="search-box">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input id="boardSearchInput" type="search" placeholder="제목·본문·파일명 검색" autocomplete="off" aria-label="게시글 검색">
+          <button id="boardSearchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </label>
+        <select id="boardSortSelect" class="select-sort" aria-label="정렬 방식">
+          <option value="fav">⭐ 중요 우선</option>
+          <option value="recent">최신순</option>
+          <option value="old">오래된순</option>
+        </select>
+      </div>
+
+      <nav id="boardTabs" class="tabs" role="tablist" aria-label="게시판 카테고리"></nav>
+
+      <div class="meta-row">
+        <span id="boardCountInfo" class="count-info"></span>
+        <div class="meta-links">
+          <span id="boardUsage" class="usage-info"></span>
+          <button id="btnBoardRefresh" class="link-btn" type="button">🔄 새로고침</button>
+          <button id="btnLockBoard" class="link-btn" type="button">🔒 잠금</button>
+        </div>
       </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div id="grid" class="grid"></div>
-  <div id="empty" class="empty" hidden></div>
+  <section id="siteView">
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </section>
+  <section id="boardView" hidden>
+    <div id="boardSetup" class="board-setup" hidden>
+      <div class="e-ico" aria-hidden="true">🛠️</div>
+      <h3>게시판 서버 설정이 아직 안 됐어요</h3>
+      <p>Supabase SQL을 한 번 실행하면 사진·문서 게시판을 쓸 수 있어요.<br>지금도 사이트 모음은 이 기기에 그대로 저장돼요.</p>
+      <a class="btn btn-primary" href="copy-sql.html">SQL 복사·실행 안내</a>
+    </div>
+    <div id="boardLoading" class="board-loading" hidden>불러오는 중…</div>
+    <div id="boardList" class="board-list"></div>
+    <div id="boardEmpty" class="empty" hidden></div>
+  </section>
 </main>
 
 <footer class="wrap foot">
-  <b>이 브라우저(localStorage)에만 저장</b>돼요 · 외부 서버로 보내지 않아요<br>
-  기기를 바꾸거나 브라우저를 정리하기 전에는 ‘💾 백업·복원’에서 JSON으로 내보내 두세요.
+  사이트 모음은 <b>이 브라우저(localStorage)에만</b>, 정보 게시판은 <b>가족 Supabase 서버에</b> 저장돼요<br>
+  기기를 바꾸기 전에는 ‘💾 백업·복원’에서 JSON으로 내보내 두세요.
 </footer>
 
 <!-- 사이트 추가/수정 -->
@@ -505,6 +748,76 @@
   </div>
 </div>
 
+<!-- 글쓰기 / 수정 -->
+<div class="overlay" id="postModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <div class="sheet-head">
+      <h2 id="postModalTitle">글쓰기</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="postForm" novalidate>
+      <div class="sheet-body">
+        <label class="field">
+          <span class="field-label">제목 <em>*</em></span>
+          <input id="pTitle" type="text" maxlength="120" placeholder="예: 2027학년도 대입 전형 일정 정리" autocomplete="off">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">카테고리</span>
+            <select id="pCat"></select>
+          </label>
+          <label class="field" style="max-width:150px">
+            <span class="field-label">작성일</span>
+            <input id="pDate" type="date">
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">본문·메모 <span class="hint">자료 출처·요약·메모</span></span>
+          <textarea id="pBody" maxlength="4000" rows="4" placeholder="어떤 내용인지, 어디서 왔는지 적어 두세요"></textarea>
+        </label>
+        <label class="fav-box" for="pFav" style="align-self:flex-start">
+          <input type="checkbox" id="pFav">
+          <span>★ 중요 (상단 고정)</span>
+        </label>
+        <div class="field attach-box">
+          <span class="field-label">첨부 파일 <span class="hint">사진·문서 여러 개</span></span>
+          <div class="pick-row">
+            <button type="button" id="pPickFiles" class="btn btn-ghost">＋ 파일 고르기</button>
+            <select id="pImgMode" aria-label="사진 올리는 방식">
+              <option value="compress">사진은 최대 1600px로 줄여서 (권장)</option>
+              <option value="original">사진 원본 그대로</option>
+            </select>
+          </div>
+          <input id="pFileInput" type="file" multiple hidden aria-hidden="true" tabindex="-1"
+                 accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,.pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.csv,.md">
+          <ul id="pAttachList" class="attach-list"></ul>
+          <p class="file-note">한 파일 최대 10MB · 사진은 줄이면 저장 공간을 아껴요 · 무료 저장 공간은 약 500MB예요.</p>
+        </div>
+        <p id="postErr" class="form-err" role="alert" hidden></p>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" data-close>취소</button>
+        <button type="submit" class="btn btn-primary" id="pSubmit">올리기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 사진 크게 보기 -->
+<div class="overlay lightbox" id="lightbox" hidden>
+  <div class="lb-wrap" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lb-top">
+      <span class="lb-name" id="lbName"></span>
+      <button type="button" class="lb-btn" id="lbDownload" disabled>⬇ 다운로드</button>
+      <button type="button" class="lb-btn lb-close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-stage">
+      <p class="lb-msg" id="lbMsg">불러오는 중…</p>
+      <img id="lightboxImg" alt="" hidden>
+    </div>
+  </div>
+</div>
+
 <!-- 확인 대화상자 -->
 <div class="overlay confirm" id="confirmOverlay" hidden>
   <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
@@ -516,6 +829,8 @@
     </div>
   </div>
 </div>
+
+</div><!-- /appRoot -->
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -730,6 +1045,7 @@
     if(ov.hidden) return;
     ov.hidden = true;
     syncBodyLock();
+    if(typeof ov._onClose === 'function'){ try { ov._onClose(); } catch(e){} }
     if(ov._prevFocus && typeof ov._prevFocus.focus === 'function'){
       try { ov._prevFocus.focus(); } catch(e){}
     }
@@ -1305,7 +1621,7 @@
   });
 
   /* ── 공통 이벤트 ── */
-  el.btnAdd.addEventListener('click', function(){ openSiteModal(null); });
+  el.btnAdd.addEventListener('click', function(){ if(mainTab === 'board') openPostModal(null); else openSiteModal(null); });
 
   document.addEventListener('click', function(e){
     var closeBtn = e.target.closest ? e.target.closest('[data-close]') : null;
@@ -1330,7 +1646,7 @@
       }
     } else if(e.key === '/' && !isTyping(e.target) && !document.querySelector('.overlay:not([hidden])')){
       e.preventDefault();
-      el.searchInput.focus();
+      (mainTab === 'board' ? bel('boardSearchInput') : el.searchInput).focus();
     }
   });
 
@@ -1347,9 +1663,1105 @@
     }
   });
 
+  /* ═════════════════════════════════════════════════════════════════
+     입시·진로 정보 — 잠금(서버 검증 토큰) + 정보 게시판(사진·문서)
+     · 사이트 모음 기존 기능은 위쪽 코드 그대로이고, 여기서는
+       화면 전환·잠금·정보 게시판만 더합니다.
+     ═════════════════════════════════════════════════════════════════ */
+  var SB = {
+    URL: 'https://tuejokazctxejnpjmwwt.supabase.co',
+    KEY: 'sb_publishable_bjAGvM3zPJvP1xX1dU2QnA_k5HhXIVy',
+    FAMILY_ID: 'family'
+  };
+  var TOKEN_KEY = 'admission-info:v1:token';
+  var MAX_FILE_BYTES = 10 * 1024 * 1024;
+  var CHUNK_CHARS = 800000;
+  var IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+  var DOC_EXTS = ['pdf', 'hwp', 'hwpx', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'zip', 'csv', 'md'];
+  var EXT_META = {
+    pdf: ['PDF', '#c92a2a', '#fdecec'], hwp: ['HWP', '#1c7ed6', '#e7f2fc'], hwpx: ['HWPX', '#1c7ed6', '#e7f2fc'],
+    doc: ['DOC', '#1864ab', '#e3f0fc'], docx: ['DOCX', '#1864ab', '#e3f0fc'],
+    xls: ['XLS', '#2b8a3e', '#e8f6ec'], xlsx: ['XLSX', '#2b8a3e', '#e8f6ec'],
+    ppt: ['PPT', '#e8590c', '#fff1e8'], pptx: ['PPTX', '#e8590c', '#fff1e8'],
+    txt: ['TXT', '#5c677d', '#eef0f4'], zip: ['ZIP', '#8d6e00', '#fff6dd'],
+    csv: ['CSV', '#2b8a3e', '#e8f6ec'], md: ['MD', '#5c677d', '#eef0f4']
+  };
+
+  var mainTab = 'sites';
+  var boardReady = false;
+  var authToken = '';
+  var board = { posts: [], totalBytes: 0, loaded: false, loading: false, tab: 'all', q: '', sort: 'fav', error: '' };
+  var editingPostId = null;
+  var postAttachments = [];
+  var pendingRemovedFileIds = [];
+  var attachSeq = 0;
+  var postSaving = false;
+  var lightboxSeq = 0;
+  var fileCache = {};
+
+  function bel(id) { return document.getElementById(id); }
+  var B = {
+    lock: bel('lockScreen'), lockForm: bel('lockForm'), lockPass: bel('lockPass'), lockRemember: bel('lockRemember'),
+    lockErr: bel('lockErr'), lockSubmit: bel('lockSubmit'), lockHint: bel('lockHint'),
+    appRoot: bel('appRoot'), setupBanner: bel('setupBanner'),
+    mainTabs: bel('mainTabs'),
+    siteHeader: bel('siteHeader'), boardHeader: bel('boardHeader'),
+    siteView: bel('siteView'), boardView: bel('boardView'),
+    boardSearch: bel('boardSearchInput'), boardSearchClear: bel('boardSearchClear'), boardSort: bel('boardSortSelect'),
+    boardTabs: bel('boardTabs'), boardCount: bel('boardCountInfo'), boardUsage: bel('boardUsage'),
+    boardRefresh: bel('btnBoardRefresh'), boardLock: bel('btnLockBoard'), lockSite: bel('btnLockSite'),
+    boardSetup: bel('boardSetup'), boardLoading: bel('boardLoading'), boardList: bel('boardList'), boardEmpty: bel('boardEmpty'),
+    postModal: bel('postModal'), postForm: bel('postForm'), postModalTitle: bel('postModalTitle'), postSubmit: bel('pSubmit'),
+    pTitle: bel('pTitle'), pCat: bel('pCat'), pDate: bel('pDate'), pBody: bel('pBody'), pFav: bel('pFav'),
+    pFileInput: bel('pFileInput'), pPickFiles: bel('pPickFiles'), pImgMode: bel('pImgMode'),
+    pAttachList: bel('pAttachList'), postErr: bel('postErr'),
+    lightbox: bel('lightbox'), lbImg: bel('lightboxImg'), lbMsg: bel('lbMsg'), lbName: bel('lbName'), lbDownload: bel('lbDownload')
+  };
+
+  /* ── 작은 도구 ── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function extOf(name) {
+    var s = String(name || '');
+    var i = s.lastIndexOf('.');
+    if (i < 0 || i === s.length - 1) return '';
+    return s.slice(i + 1).toLowerCase().slice(0, 8);
+  }
+
+  function replaceExt(name, ext) {
+    var s = String(name || 'file');
+    var i = s.lastIndexOf('.');
+    return (i > 0 ? s.slice(0, i) : s) + '.' + ext;
+  }
+
+  function guessMime(ext) {
+    var map = {
+      pdf: 'application/pdf', hwp: 'application/x-hwp', hwpx: 'application/octet-stream',
+      doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      txt: 'text/plain', zip: 'application/zip', csv: 'text/csv', md: 'text/markdown',
+      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif'
+    };
+    return map[ext] || 'application/octet-stream';
+  }
+
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / (1024 * 1024)).toFixed(n < 10 * 1024 * 1024 ? 1 : 0) + ' MB';
+  }
+
+  function todayStr() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+  }
+
+  function fmtDate(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : String(ymd || '');
+  }
+
+  function updatedText(p) {
+    var c = p.created_at ? Date.parse(p.created_at) : 0;
+    var u = p.updated_at ? Date.parse(p.updated_at) : 0;
+    if (!u || !c || (u - c) < 60000) return '';
+    var d = new Date(u);
+    return '수정 ' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function readFileBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var s = String(fr.result || '');
+        var i = s.indexOf(',');
+        resolve(i >= 0 ? s.slice(i + 1) : s);
+      };
+      fr.onerror = function () { reject(new Error('파일을 읽지 못했어요: ' + file.name)); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function base64ToBlob(b64, mime) {
+    var bin = '';
+    try { bin = atob(b64 || ''); } catch (e) { bin = ''; }
+    var len = bin.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime || 'application/octet-stream' });
+  }
+
+  function triggerDownload(url, name) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name || 'file';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  /* ── Supabase 호출 ── */
+  function sbRpc(name, body) {
+    return fetch(SB.URL + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'apikey': SB.KEY, 'Authorization': 'Bearer ' + SB.KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        var data = null;
+        if (t) { try { data = JSON.parse(t); } catch (e) { data = t; } }
+        if (res.ok) return data;
+        var err = new Error((data && data.message) ? data.message : ('서버 오류 (' + res.status + ')'));
+        err.status = res.status;
+        err.code = (data && data.code) ? String(data.code) : '';
+        err.auth = (err.code === '28000') || /비밀번호|잠금/.test(err.message);
+        err.missing = (res.status === 404) || err.code === 'PGRST202' || /does not exist|not find/i.test(err.message);
+        throw err;
+      });
+    }, function () {
+      var err = new Error('서버에 연결하지 못했어요.');
+      err.network = true;
+      throw err;
+    });
+  }
+
+  function sbRpcAuth(name, body) {
+    var b = {}, k;
+    for (k in (body || {})) { if (Object.prototype.hasOwnProperty.call(body, k)) b[k] = body[k]; }
+    b.p_token = authToken;
+    return sbRpc(name, b).catch(function (e) {
+      if (e && e.auth) forceLock('비밀번호를 다시 입력해 주세요.');
+      throw e;
+    });
+  }
+
+  /* ── 토큰 보관 (비밀번호는 저장하지 않습니다) ── */
+  function readToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function saveToken(t, remember) {
+    authToken = t;
+    try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, t); } catch (e) {}
+  }
+  function clearToken() {
+    authToken = '';
+    try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+
+  function fileCacheReset() {
+    Object.keys(fileCache).forEach(function (k) {
+      try { URL.revokeObjectURL(fileCache[k].url); } catch (e) {}
+    });
+    fileCache = {};
+  }
+
+  function closeAllOverlays() {
+    Array.prototype.forEach.call(document.querySelectorAll('.overlay:not([hidden])'), function (ov) { closeOverlay(ov); });
+  }
+
+  /* ── 잠금 화면 ── */
+  function showLock(msg) {
+    B.appRoot.hidden = true;
+    B.lock.hidden = false;
+    B.lockErr.hidden = !msg;
+    B.lockErr.textContent = msg || '';
+    B.lockPass.value = '';
+    B.lockSubmit.disabled = false;
+    B.lockSubmit.textContent = '열기';
+    B.lockRemember.checked = false;
+    B.lockHint.textContent = boardReady ? '' : '게시판 서버 설정(SQL) 전이에요. 지금은 사이트 모음만 열려요.';
+    setTimeout(function () { try { B.lockPass.focus(); } catch (e) {} }, 40);
+  }
+
+  function forceLock(msg) {
+    clearToken();
+    board.posts = []; board.loaded = false; board.loading = false; board.totalBytes = 0; board.error = '';
+    fileCacheReset();
+    closeAllOverlays();
+    showLock(msg || '');
+  }
+
+  function doLock() {
+    var t = authToken;
+    clearToken();
+    if (t && boardReady) { sbRpc('admission_lock', { p_token: t }).catch(function () {}); }
+    board.posts = []; board.loaded = false; board.loading = false; board.totalBytes = 0; board.error = '';
+    fileCacheReset();
+    closeAllOverlays();
+    B.appRoot.hidden = true;
+    showLock('');
+  }
+
+  function submitLock() {
+    var pass = B.lockPass.value.trim();
+    if (!pass) {
+      B.lockErr.hidden = false;
+      B.lockErr.textContent = '비밀번호를 입력해 주세요.';
+      B.lockPass.focus();
+      return;
+    }
+    B.lockSubmit.disabled = true;
+    B.lockSubmit.textContent = '확인 중…';
+    B.lockErr.hidden = true;
+    var remember = B.lockRemember.checked;
+
+    var p;
+    if (boardReady) {
+      p = sbRpc('admission_unlock', { p_pass: pass }).then(function (r) {
+        if (!r || !r.token) throw new Error('비밀번호가 맞지 않아요.');
+        saveToken(r.token, remember);
+        return sbRpcAuth('admission_list_board', {}).then(function (res) {
+          applyBoard(res);
+        }, function (e2) {
+          if (e2 && e2.auth) throw e2;
+          board.loaded = false;
+          board.error = (e2 && e2.network) ? '서버에 연결하지 못했어요. 새로고침을 눌러 다시 시도해 주세요.'
+            : ('게시판을 불러오지 못했어요. ' + ((e2 && e2.message) || ''));
+        });
+      }).then(function () { enterApp(); });
+    } else {
+      p = sbRpc('family_unlock', { p_passcode: pass, p_family_id: SB.FAMILY_ID }).then(function (ok) {
+        if (ok !== true) throw new Error('비밀번호가 맞지 않아요.');
+        board.loaded = false; board.error = '';
+        enterApp();
+        showToast('서버 설정 전이라 사이트 모음만 열렸어요');
+      });
+    }
+
+    p.catch(function (e) {
+      B.lockSubmit.disabled = false;
+      B.lockSubmit.textContent = '열기';
+      B.lockErr.hidden = false;
+      if (e && (e.auth || /맞지|비밀번호/.test(e.message || ''))) B.lockErr.textContent = '비밀번호가 맞지 않아요.';
+      else if (e && e.network) B.lockErr.textContent = '서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';
+      else if (e && /Failed to fetch|NetworkError|Load failed/i.test(e.message || '')) B.lockErr.textContent = '서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';
+      else B.lockErr.textContent = (e && e.message) ? e.message : '확인하지 못했어요. 다시 시도해 주세요.';
+      try { B.lockPass.select(); B.lockPass.focus(); } catch (err) {}
+    });
+  }
+
+  function enterApp() {
+    B.lock.hidden = true;
+    B.appRoot.hidden = false;
+    updateSetupBanner();
+    setMainTab(mainTab);
+  }
+
+  function updateSetupBanner() {
+    B.setupBanner.hidden = !!boardReady;
+  }
+
+  function boot() {
+    B.lock.hidden = true;
+    B.appRoot.hidden = true;
+    var token = readToken();
+    sbRpc('admission_status', {}).then(function (st) {
+      boardReady = !!(st && st.ready);
+      return null;
+    }, function (e) {
+      boardReady = false;
+      return e || new Error('status');
+    }).then(function (statusErr) {
+      updateSetupBanner();
+      if (token && boardReady) {
+        authToken = token;
+        return sbRpcAuth('admission_list_board', {}).then(function (r) {
+          applyBoard(r);
+          enterApp();
+        }).catch(function (e) {
+          if (e && e.auth) return;
+          authToken = token;
+          board.error = (e && e.network) ? '서버에 연결하지 못했어요. 새로고침을 눌러 다시 시도해 주세요.'
+            : ('게시판을 불러오지 못했어요. ' + ((e && e.message) || ''));
+          enterApp();
+        });
+      }
+      if (token && !boardReady && statusErr && statusErr.network) {
+        // 서버에 닿지 않아도 이 기기에 기억된 토큰이 있으면 사이트 모음은 열어 준다
+        authToken = token;
+        boardReady = true;
+        board.error = '서버에 연결하지 못했어요. 새로고침을 눌러 다시 시도해 주세요.';
+        enterApp();
+        return;
+      }
+      showLock('');
+    });
+  }
+
+  /* ── 화면 전환 ── */
+  function setMainTab(tab) {
+    mainTab = tab === 'board' ? 'board' : 'sites';
+    var isBoard = mainTab === 'board';
+    B.siteHeader.hidden = isBoard;
+    B.boardHeader.hidden = !isBoard;
+    B.siteView.hidden = isBoard;
+    B.boardView.hidden = !isBoard;
+    Array.prototype.forEach.call(document.querySelectorAll('.main-tab'), function (b) {
+      var on = b.getAttribute('data-main') === mainTab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    el.btnAdd.innerHTML = isBoard ? '＋ 글쓰기' : '＋ <span class="btn-long">사이트 </span>추가';
+    el.btnAdd.setAttribute('aria-label', isBoard ? '글쓰기' : '사이트 추가');
+    if (isBoard) onShowBoard();
+    else { renderTabs(); renderList(); }
+  }
+
+  function onShowBoard() {
+    renderBoardTabs();
+    if (!boardReady) {
+      B.boardSetup.hidden = false;
+      B.boardList.hidden = true; B.boardEmpty.hidden = true; B.boardLoading.hidden = true;
+      B.boardCount.textContent = '';
+      B.boardUsage.textContent = '';
+      return;
+    }
+    B.boardSetup.hidden = true;
+    if (!board.loaded && !board.loading) loadBoard();
+    else renderBoard();
+  }
+
+  /* ── 게시판 데이터 ── */
+  function applyBoard(res) {
+    var posts = (res && Array.isArray(res.posts)) ? res.posts : [];
+    board.posts = posts;
+    board.totalBytes = Number(res && res.total_bytes) || 0;
+    board.loaded = true;
+    board.loading = false;
+    board.error = '';
+    fileCacheReset();
+    renderBoardTabs();
+    renderBoard();
+  }
+
+  function loadBoard() {
+    if (!boardReady) { onShowBoard(); return; }
+    board.loading = true;
+    board.error = '';
+    renderBoard();
+    sbRpcAuth('admission_list_board', {}).then(function (res) {
+      applyBoard(res);
+    }).catch(function (e) {
+      board.loading = false;
+      if (e && e.auth) return;
+      board.error = (e && e.network) ? '서버에 연결하지 못했어요. 새로고침을 눌러 다시 시도해 주세요.'
+        : ('게시판을 불러오지 못했어요. ' + ((e && e.message) || ''));
+      renderBoard();
+    });
+  }
+
+  function refreshBoard() {
+    if (!boardReady) {
+      B.boardRefresh.disabled = true;
+      sbRpc('admission_status', {}).then(function (st) {
+        boardReady = !!(st && st.ready);
+        updateSetupBanner();
+        B.boardRefresh.disabled = false;
+        if (boardReady) {
+          if (!authToken) { showLock('서버 설정이 끝났어요. 비밀번호를 한 번 더 입력해 주세요.'); return; }
+          onShowBoard();
+        } else {
+          showToast('아직 서버 설정이 안 됐어요');
+        }
+      }, function (e) {
+        B.boardRefresh.disabled = false;
+        showToast((e && e.network) ? '서버에 연결하지 못했어요' : '아직 서버 설정이 안 됐어요');
+      });
+      return;
+    }
+    loadBoard();
+    showToast('새로 불러오는 중…');
+  }
+
+  /* ── 게시판 탭·목록 ── */
+  function boardCatList() {
+    var cats = state.categories.slice();
+    board.posts.forEach(function (p) { if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category); });
+    return cats;
+  }
+
+  function bTabHtml(value, labelHtml, count, active) {
+    return '<button type="button" role="tab" class="tab' + (active ? ' active' : '') + '" aria-selected="' + (active ? 'true' : 'false') + '" data-board-tab="' + esc(value) + '">' +
+      labelHtml + '<span class="cnt">' + count + '</span></button>';
+  }
+
+  function renderBoardTabs() {
+    var cats = boardCatList();
+    if (board.tab !== 'all' && board.tab !== 'fav' && board.tab.indexOf('cat:') === 0) {
+      var cur = board.tab.slice(4);
+      if (cats.indexOf(cur) === -1) board.tab = 'all';
+    }
+    var favCount = board.posts.filter(function (p) { return p.fav; }).length;
+    var html = '';
+    html += bTabHtml('all', '전체', board.posts.length, board.tab === 'all');
+    html += bTabHtml('fav', '⭐ 중요', favCount, board.tab === 'fav');
+    cats.forEach(function (c) {
+      var n = board.posts.filter(function (p) { return p.category === c; }).length;
+      html += bTabHtml('cat:' + encodeURIComponent(c), esc(c), n, board.tab === 'cat:' + c);
+    });
+    B.boardTabs.innerHTML = html;
+  }
+
+  function cmpDate(a, b, dir) {
+    var ka = (a.posted_on || '') + ' ' + (a.created_at || '');
+    var kb = (b.posted_on || '') + ' ' + (b.created_at || '');
+    return (ka < kb ? -1 : ka > kb ? 1 : 0) * dir;
+  }
+
+  function visiblePosts() {
+    var list = board.posts.slice();
+    if (board.tab === 'fav') {
+      list = list.filter(function (p) { return p.fav; });
+    } else if (board.tab.indexOf('cat:') === 0) {
+      var c = board.tab.slice(4);
+      list = list.filter(function (p) { return p.category === c; });
+    }
+    var q = board.q.trim().toLowerCase();
+    if (q) {
+      var terms = q.split(/\s+/).filter(Boolean);
+      list = list.filter(function (p) {
+        var names = (p.files || []).map(function (f) { return f.file_name || ''; }).join(' ');
+        var hay = [p.title || '', p.body || '', p.category || '', names].join(' ').toLowerCase();
+        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      });
+    }
+    if (board.sort === 'old') list.sort(function (a, b) { return cmpDate(a, b, 1); });
+    else if (board.sort === 'recent') list.sort(function (a, b) { return cmpDate(a, b, -1); });
+    else list.sort(function (a, b) { return (Number(b.fav) - Number(a.fav)) || cmpDate(a, b, -1); });
+    return list;
+  }
+
+  function postCardHtml(p) {
+    var tint = tintFor(p.category);
+    var files = p.files || [];
+    var imgs = files.filter(function (f) { return f.kind === 'image'; });
+    var docs = files.filter(function (f) { return f.kind !== 'image'; });
+
+    var thumbs = '';
+    if (imgs.length) {
+      thumbs = '<div class="thumbs">' + imgs.map(function (f) {
+        var src = f.thumb_data ? esc(f.thumb_data) : '';
+        return '<button type="button" class="thumb" data-board-act="view-image" data-fid="' + esc(f.id) + '" aria-label="' + esc(f.file_name) + ' 크게 보기">' +
+          (src ? '<img src="' + src + '" alt="" loading="lazy">' : '<span class="thumb-ph">🖼️</span>') +
+          '</button>';
+      }).join('') + '</div>';
+    }
+
+    var docRows = '';
+    if (docs.length) {
+      docRows = '<div class="doc-list">' + docs.map(function (f) {
+        var ext = extOf(f.file_name);
+        var m = EXT_META[ext] || [((ext || 'FILE').toUpperCase()).slice(0, 4), '#5c677d', '#eef0f4'];
+        var isPdf = ext === 'pdf';
+        return '<div class="doc-row">' +
+          '<button type="button" class="doc-main" data-board-act="download" data-fid="' + esc(f.id) + '" title="내려받기">' +
+            '<span class="ext-badge" style="background:' + m[2] + ';color:' + m[1] + '">' + esc(m[0]) + '</span>' +
+            '<span class="doc-name">' + esc(f.file_name) + '</span>' +
+            '<span class="doc-size">' + fmtBytes(f.size_bytes) + '</span>' +
+            '<span class="doc-dl" aria-hidden="true">⬇</span>' +
+          '</button>' +
+          (isPdf ? '<button type="button" class="doc-view" data-board-act="preview-pdf" data-fid="' + esc(f.id) + '" title="새 창에서 보기" aria-label="' + esc(f.file_name) + ' 새 창에서 보기">👁</button>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+    var upd = updatedText(p);
+    return '<article class="post-card' + (p.fav ? ' is-fav' : '') + '" data-pid="' + esc(p.id) + '">' +
+      '<div class="post-top">' +
+        '<span class="badge tint-' + tint + '">' + esc(p.category) + '</span>' +
+        '<span class="post-date">' + esc(fmtDate(p.posted_on)) + '</span>' +
+        '<button type="button" class="star-chip" data-board-act="fav" aria-pressed="' + (p.fav ? 'true' : 'false') + '" title="중요 표시">' + (p.fav ? '★ 중요' : '☆ 중요') + '</button>' +
+      '</div>' +
+      '<h3 class="post-title">' + esc(p.title) + '</h3>' +
+      (p.body ? '<p class="post-body">' + esc(p.body) + '</p>' : '') +
+      thumbs + docRows +
+      '<div class="post-foot">' +
+        '<span class="post-updated">' + esc(upd) + '</span>' +
+        '<span class="foot-actions">' +
+          '<button type="button" class="chip-btn" data-board-act="edit">✏️ 수정</button>' +
+          '<button type="button" class="chip-btn danger" data-board-act="del">🗑 삭제</button>' +
+        '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderBoardEmpty() {
+    var q = board.q.trim();
+    var icon, title, text, actions = '';
+    if (!board.posts.length) {
+      icon = '📋'; title = '아직 글이 없어요'; text = '‘＋ 글쓰기’로 첫 소식을 올려 보세요. 사진과 문서를 함께 붙일 수 있어요.';
+      actions = '<button type="button" class="btn btn-primary" data-board-act="write">＋ 글쓰기</button>';
+    } else if (q) {
+      icon = '🔍'; title = '검색 결과가 없어요'; text = '‘' + esc(q) + '’와 맞는 글을 찾지 못했어요.';
+      actions = '<button type="button" class="btn btn-ghost" data-board-act="clearq">검색어 지우기</button>';
+    } else if (board.tab === 'fav') {
+      icon = '⭐'; title = '중요 표시한 글이 없어요'; text = '글의 ☆ 중요를 누르면 이곳에 모여요.';
+    } else {
+      var c = board.tab.indexOf('cat:') === 0 ? board.tab.slice(4) : '';
+      icon = '🏷️'; title = '‘' + esc(c) + '’에 글이 없어요'; text = '이 카테고리에 첫 글을 올려 보세요.';
+      actions = '<button type="button" class="btn btn-primary" data-board-act="write">＋ 글쓰기</button>';
+    }
+    B.boardEmpty.innerHTML = '<div class="e-ico" aria-hidden="true">' + icon + '</div><h3>' + title + '</h3><p>' + text + '</p>' + actions;
+  }
+
+  function renderBoard() {
+    if (!boardReady) { onShowBoard(); return; }
+    B.boardUsage.textContent = '저장 ' + fmtBytes(board.totalBytes) + ' / 500MB';
+    B.boardUsage.title = 'Supabase 무료 저장 공간은 약 500MB예요';
+
+    if (board.loading && !board.posts.length) {
+      B.boardLoading.hidden = false;
+      B.boardList.hidden = true; B.boardEmpty.hidden = true;
+      B.boardCount.textContent = '';
+      return;
+    }
+    B.boardLoading.hidden = true;
+
+    if (board.error) {
+      B.boardList.hidden = true;
+      B.boardEmpty.hidden = false;
+      B.boardEmpty.innerHTML = '<div class="e-ico" aria-hidden="true">⚠️</div><h3>게시판을 불러오지 못했어요</h3><p>' + esc(board.error) + '</p>' +
+        '<button type="button" class="btn btn-primary" data-board-act="retry">다시 불러오기</button>';
+      B.boardCount.textContent = '';
+      return;
+    }
+
+    var list = visiblePosts();
+    var fileCount = 0;
+    board.posts.forEach(function (p) { fileCount += (p.files || []).length; });
+    if (board.q.trim()) B.boardCount.textContent = '검색 결과 ' + list.length + '개';
+    else B.boardCount.textContent = '글 ' + board.posts.length + '개 · 첨부 ' + fileCount + '개';
+    B.boardSort.value = board.sort;
+
+    if (list.length) {
+      B.boardList.innerHTML = list.map(postCardHtml).join('');
+      B.boardList.hidden = false;
+      B.boardEmpty.hidden = true;
+    } else {
+      B.boardList.innerHTML = '';
+      B.boardList.hidden = true;
+      B.boardEmpty.hidden = false;
+      renderBoardEmpty();
+    }
+  }
+
+  function findPost(pid) {
+    for (var i = 0; i < board.posts.length; i++) { if (board.posts[i].id === pid) return board.posts[i]; }
+    return null;
+  }
+
+  function findFile(post, fid) {
+    if (!post) return null;
+    var files = post.files || [];
+    for (var i = 0; i < files.length; i++) { if (files[i].id === fid) return files[i]; }
+    return null;
+  }
+
+  /* ── 파일 받기 (한 번에 다 받지 않고 조각으로) ── */
+  function fetchFile(fileId) {
+    if (fileCache[fileId]) return Promise.resolve(fileCache[fileId]);
+    var chunks = [], meta = null, part = 0, parts = 1;
+    function next() {
+      if (part >= parts) {
+        var blob = base64ToBlob(chunks.join(''), (meta && meta.mime) || 'application/octet-stream');
+        var url = URL.createObjectURL(blob);
+        var entry = { meta: meta, blob: blob, url: url };
+        var keys = Object.keys(fileCache);
+        if (keys.length >= 10) {
+          var k0 = keys[0];
+          try { URL.revokeObjectURL(fileCache[k0].url); } catch (e) {}
+          delete fileCache[k0];
+        }
+        fileCache[fileId] = entry;
+        return entry;
+      }
+      return sbRpcAuth('admission_get_file', { p_file_id: fileId, p_part: part }).then(function (r) {
+        if (part === 0) { meta = r; parts = Math.max(1, Number(r && r.parts) || 1); }
+        chunks.push((r && r.data) || '');
+        part++;
+        return next();
+      });
+    }
+    return next();
+  }
+
+  function downloadFile(file) {
+    showToast('파일을 준비하는 중…');
+    return fetchFile(file.id).then(function (en) {
+      triggerDownload(en.url, file.file_name);
+      showToast('내려받았어요 · ' + file.file_name);
+    }).catch(function (e) {
+      if (e && e.auth) return;
+      showToast((e && e.message) || '파일을 내려받지 못했어요');
+    });
+  }
+
+  function previewPdf(file) {
+    var win = null;
+    try { win = window.open('', '_blank'); } catch (e) { win = null; }
+    fetchFile(file.id).then(function (en) {
+      if (win) {
+        try { win.location.href = en.url; win.focus(); return; } catch (e) { win = null; }
+      }
+      triggerDownload(en.url, file.file_name);
+      showToast('새 창이 막혀 파일로 내려받았어요');
+    }).catch(function (e) {
+      if (win) { try { win.close(); } catch (err) {} }
+      if (e && e.auth) return;
+      showToast((e && e.message) || 'PDF를 열지 못했어요');
+    });
+  }
+
+  function openLightbox(file) {
+    var seq = ++lightboxSeq;
+    B.lbName.textContent = file.file_name;
+    B.lbMsg.textContent = '불러오는 중…';
+    B.lbMsg.hidden = false;
+    B.lbImg.hidden = true;
+    B.lbImg.removeAttribute('src');
+    B.lbDownload.disabled = true;
+    B.lbDownload.onclick = null;
+    openOverlay(B.lightbox);
+    fetchFile(file.id).then(function (en) {
+      if (seq !== lightboxSeq || B.lightbox.hidden) return;
+      B.lbImg.src = en.url;
+      B.lbImg.hidden = false;
+      B.lbMsg.hidden = true;
+      B.lbDownload.disabled = false;
+      B.lbDownload.onclick = function () {
+        triggerDownload(en.url, file.file_name);
+        showToast('내려받았어요 · ' + file.file_name);
+      };
+    }).catch(function (e) {
+      if (seq !== lightboxSeq) return;
+      B.lbMsg.textContent = (e && e.auth) ? '다시 잠금을 풀어 주세요.' : ((e && e.message) || '사진을 불러오지 못했어요.');
+    });
+  }
+
+  /* ── 게시판 동작 ── */
+  function togglePostFav(post) {
+    var next = !post.fav;
+    sbRpcAuth('admission_set_fav', { p_id: post.id, p_fav: next }).then(function () {
+      post.fav = next;
+      renderBoardTabs();
+      renderBoard();
+      showToast(next ? '중요 표시했어요' : '중요 표시를 풀었어요');
+    }).catch(function (e) {
+      if (e && e.auth) return;
+      showToast((e && e.message) || '바꾸지 못했어요');
+    });
+  }
+
+  function deletePost(post) {
+    askConfirm({
+      title: '글 삭제',
+      message: '‘' + post.title + '’ 글을 삭제할까요?\n첨부된 사진·문서도 함께 지워지고 되돌릴 수 없어요.',
+      okText: '삭제'
+    }).then(function (ok) {
+      if (!ok) return;
+      sbRpcAuth('admission_delete_post', { p_id: post.id }).then(function () {
+        board.posts = board.posts.filter(function (x) { return x.id !== post.id; });
+        var removed = (post.files || []).reduce(function (s, f) { return s + (Number(f.size_bytes) || 0); }, 0);
+        board.totalBytes = Math.max(0, board.totalBytes - removed);
+        fileCacheReset();
+        renderBoardTabs();
+        renderBoard();
+        showToast('글을 삭제했어요');
+      }).catch(function (e) {
+        if (e && e.auth) return;
+        showToast((e && e.message) || '삭제하지 못했어요');
+      });
+    });
+  }
+
+  /* ── 글쓰기·수정 시트 ── */
+  function defaultBoardCat() {
+    if (board.tab.indexOf('cat:') === 0) {
+      var c = board.tab.slice(4);
+      if (state.categories.indexOf(c) !== -1) return c;
+    }
+    return state.categories[0] || '기타';
+  }
+
+  function renderPostCatOptions(selected) {
+    var cats = state.categories.slice();
+    if (selected && cats.indexOf(selected) === -1) cats.push(selected);
+    B.pCat.innerHTML = cats.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join('');
+    if (selected && cats.indexOf(selected) !== -1) B.pCat.value = selected;
+    else if (cats.length) B.pCat.value = (cats.indexOf(defaultBoardCat()) !== -1 ? defaultBoardCat() : cats[0]);
+  }
+
+  function showPostErr(msg) {
+    B.postErr.textContent = msg;
+    B.postErr.hidden = false;
+    if (B.postErr.scrollIntoView) { try { B.postErr.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+  function clearPostErr() { B.postErr.textContent = ''; B.postErr.hidden = true; }
+  function setPostBusy(busy, label) {
+    B.postSubmit.disabled = !!busy;
+    B.postSubmit.textContent = label;
+    B.pPickFiles.disabled = !!busy;
+  }
+
+  function openPostModal(post) {
+    editingPostId = post ? post.id : null;
+    pendingRemovedFileIds = [];
+    postAttachments = [];
+    if (post) {
+      (post.files || []).forEach(function (f) {
+        postAttachments.push({
+          key: 'ex-' + f.id, existing: true, fileId: f.id, name: f.file_name, mime: f.mime,
+          ext: extOf(f.file_name), kind: f.kind, size: Number(f.size_bytes) || 0, thumb: f.thumb_data || ''
+        });
+      });
+    }
+    B.postModalTitle.textContent = post ? '글 수정' : '글쓰기';
+    B.postSubmit.textContent = post ? '저장' : '올리기';
+    B.postSubmit.disabled = false;
+    B.pPickFiles.disabled = false;
+    postSaving = false;
+    clearPostErr();
+    B.pTitle.value = post ? post.title : '';
+    renderPostCatOptions(post ? post.category : null);
+    B.pDate.value = post ? (post.posted_on || todayStr()) : todayStr();
+    B.pBody.value = post ? (post.body || '') : '';
+    B.pFav.checked = post ? !!post.fav : false;
+    B.pImgMode.value = 'compress';
+    B.pFileInput.value = '';
+    renderAttachList();
+    openOverlay(B.postModal);
+    setTimeout(function () { try { B.pTitle.focus(); } catch (e) {} }, 30);
+  }
+
+  function renderAttachList() {
+    if (!postAttachments.length) {
+      B.pAttachList.innerHTML = '<li class="attach-empty">첨부한 파일이 없어요</li>';
+      return;
+    }
+    B.pAttachList.innerHTML = postAttachments.map(function (it) {
+      var badge;
+      if (it.kind === 'image') {
+        var src = it.thumb || it.previewUrl || '';
+        badge = src ? '<img class="attach-thumb" src="' + esc(src) + '" alt="">' : '<span class="attach-ico">🖼️</span>';
+      } else {
+        var m = EXT_META[it.ext] || [((it.ext || 'FILE').toUpperCase()).slice(0, 4), '#5c677d', '#eef0f4'];
+        badge = '<span class="ext-badge" style="background:' + m[2] + ';color:' + m[1] + '">' + esc(m[0]) + '</span>';
+      }
+      var meta = it.kind === 'image' ? '사진' : '문서';
+      if (it.existing) meta += ' · 저장됨';
+      else if (it.status === 'uploaded') meta += ' · 올림';
+      var sub = fmtBytes(it.size) + ' · ' + meta;
+      if (it.error) sub = it.error;
+      return '<li class="attach-item' + (it.error ? ' has-err' : '') + '" data-key="' + esc(it.key) + '">' +
+        badge +
+        '<span class="attach-meta"><b>' + esc(it.name) + '</b><small>' + esc(sub) + '</small></span>' +
+        '<button type="button" class="attach-remove" data-attach-remove="' + esc(it.key) + '" aria-label="첨부 빼기">✕</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function addPickedFiles(files) {
+    files.forEach(function (file) {
+      var ext = extOf(file.name);
+      var kind = IMAGE_EXTS.indexOf(ext) !== -1 ? 'image' : (DOC_EXTS.indexOf(ext) !== -1 ? 'doc' : null);
+      if (!kind) {
+        showToast('지원하지 않는 파일 형식이에요: ' + file.name);
+        return;
+      }
+      var mode = B.pImgMode.value;
+      var willCompress = (kind === 'image' && ext !== 'gif' && mode !== 'original');
+      if (file.size > MAX_FILE_BYTES && !willCompress) {
+        showToast('10MB가 넘는 파일은 올릴 수 없어요: ' + file.name);
+        return;
+      }
+      var item = {
+        key: 'new-' + (++attachSeq), existing: false, file: file, name: file.name, ext: ext, kind: kind,
+        size: file.size, previewUrl: '', thumb: '', status: 'ready', error: ''
+      };
+      if (kind === 'image') {
+        try { item.previewUrl = URL.createObjectURL(file); } catch (e) {}
+      }
+      postAttachments.push(item);
+    });
+    renderAttachList();
+  }
+
+  function prepareImage(file, mode, ext) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { URL.revokeObjectURL(url); reject(new Error('사진 크기를 알 수 없어요: ' + file.name)); return; }
+
+          // 목록용 가벼운 썸네일 (긴 변 360px, JPEG)
+          var ts = Math.min(1, 360 / Math.max(w, h));
+          var tc = document.createElement('canvas');
+          tc.width = Math.max(1, Math.round(w * ts));
+          tc.height = Math.max(1, Math.round(h * ts));
+          var tctx = tc.getContext('2d');
+          tctx.fillStyle = '#fff'; tctx.fillRect(0, 0, tc.width, tc.height);
+          tctx.drawImage(img, 0, 0, tc.width, tc.height);
+          var thumb = tc.toDataURL('image/jpeg', 0.72);
+
+          if (mode !== 'original' && ext !== 'gif') {
+            var s = Math.min(1, 1600 / Math.max(w, h));
+            var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+            var c = document.createElement('canvas');
+            c.width = cw; c.height = ch;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+            ctx.drawImage(img, 0, 0, cw, ch);
+            var dataUrl = c.toDataURL('image/jpeg', 0.86);
+            var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+            var pad = b64.slice(-2) === '==' ? 2 : (b64.slice(-1) === '=' ? 1 : 0);
+            var size = Math.floor(b64.length * 3 / 4) - pad;
+            URL.revokeObjectURL(url);
+            resolve({ name: replaceExt(file.name, 'jpg'), mime: 'image/jpeg', base64: b64, size: size, thumb: thumb });
+          } else {
+            readFileBase64(file).then(function (b64) {
+              URL.revokeObjectURL(url);
+              resolve({ name: file.name, mime: file.type || guessMime(ext), base64: b64, size: file.size, thumb: thumb });
+            }, function (err) { URL.revokeObjectURL(url); reject(err); });
+          }
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(new Error('사진을 줄이지 못했어요: ' + file.name));
+        }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('사진을 읽지 못했어요: ' + file.name)); };
+      img.src = url;
+    });
+  }
+
+  function prepareAttachment(it) {
+    if (it.kind === 'image') {
+      return prepareImage(it.file, B.pImgMode.value, it.ext).then(function (r) {
+        return { name: r.name, mime: r.mime, base64: r.base64, size: r.size, thumb: r.thumb };
+      });
+    }
+    return readFileBase64(it.file).then(function (d) {
+      return { name: it.name, mime: it.file.type || guessMime(it.ext), base64: d, size: it.file.size, thumb: '' };
+    });
+  }
+
+  function uploadAttachment(postId, it) {
+    it.error = '';
+    return prepareAttachment(it).then(function (prep) {
+      if (prep.size > MAX_FILE_BYTES) {
+        it.error = '10MB가 넘어서 올릴 수 없어요';
+        renderAttachList();
+        throw new Error(it.name + ' 은(는) 10MB가 넘어서 올릴 수 없어요');
+      }
+      it.name = prep.name;
+      it.size = prep.size;
+      if (prep.thumb) it.thumb = prep.thumb;
+      renderAttachList();
+
+      var parts = Math.max(1, Math.ceil(prep.base64.length / CHUNK_CHARS));
+      return sbRpcAuth('admission_add_file', {
+        p_post_id: postId, p_file_name: prep.name, p_mime: prep.mime, p_kind: it.kind,
+        p_size_bytes: prep.size, p_total_chunks: parts, p_thumb_data: prep.thumb || null
+      }).then(function (created) {
+        var fid = created.id;
+        var p = Promise.resolve();
+        for (var i = 0; i < parts; i++) {
+          (function (seq) {
+            p = p.then(function () {
+              return sbRpcAuth('admission_put_chunk', {
+                p_file_id: fid, p_seq: seq,
+                p_chunk: prep.base64.slice(seq * CHUNK_CHARS, (seq + 1) * CHUNK_CHARS)
+              });
+            });
+          })(i);
+        }
+        return p;
+      });
+    });
+  }
+
+  function submitPost() {
+    if (postSaving) return;
+    var title = B.pTitle.value.trim().replace(/\s+/g, ' ');
+    var category = B.pCat.value;
+    var body = B.pBody.value.trim();
+    var postedOn = B.pDate.value || todayStr();
+    var fav = B.pFav.checked;
+
+    if (!title) { showPostErr('제목을 입력해 주세요.'); try { B.pTitle.focus(); } catch (e) {} return; }
+    if (title.length > 120) { showPostErr('제목은 120자까지 가능해요.'); return; }
+    if (!category) { showPostErr('카테고리를 선택해 주세요.'); return; }
+    if (body.length > 4000) { showPostErr('본문은 4000자까지 가능해요.'); return; }
+    clearPostErr();
+
+    postSaving = true;
+    setPostBusy(true, '저장 중…');
+    var savedId = editingPostId;
+
+    sbRpcAuth('admission_save_post', {
+      p_id: savedId, p_title: title, p_category: category, p_body: body,
+      p_posted_on: postedOn, p_fav: fav
+    }).then(function (saved) {
+      savedId = saved.id;
+      editingPostId = savedId;
+      var chain = Promise.resolve();
+      pendingRemovedFileIds.forEach(function (fid) {
+        chain = chain.then(function () {
+          return sbRpcAuth('admission_delete_file', { p_file_id: fid }).catch(function () {});
+        });
+      });
+      var toUpload = postAttachments.filter(function (it) { return !it.existing && it.status !== 'uploaded'; });
+      toUpload.forEach(function (it, idx) {
+        chain = chain.then(function () {
+          setPostBusy(true, '파일 올리는 중… (' + (idx + 1) + '/' + toUpload.length + ')');
+          return uploadAttachment(savedId, it).then(function () {
+            it.status = 'uploaded';
+            renderAttachList();
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      pendingRemovedFileIds = [];
+      postAttachments.forEach(function (it) {
+        if (it.previewUrl) { try { URL.revokeObjectURL(it.previewUrl); } catch (e) {} }
+      });
+      postAttachments = [];
+      postSaving = false;
+      setPostBusy(false, '올리기');
+      editingPostId = null;
+      closeOverlay(B.postModal);
+      showToast('글을 저장했어요');
+      loadBoard();
+    }).catch(function (e) {
+      postSaving = false;
+      setPostBusy(false, editingPostId ? '저장' : '올리기');
+      if (e && e.auth) return;
+      showPostErr((e && e.message) ? e.message : '저장하지 못했어요. 다시 시도해 주세요.');
+      if (savedId) {
+        pendingRemovedFileIds = [];
+        loadBoard();
+      }
+    });
+  }
+
+  /* ── 이벤트 연결 ── */
+  function initBoard() {
+    B.lockForm.addEventListener('submit', function (e) { e.preventDefault(); submitLock(); });
+    B.lockPass.addEventListener('input', function () { B.lockErr.hidden = true; });
+
+    B.mainTabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.main-tab');
+      if (!b) return;
+      setMainTab(b.getAttribute('data-main'));
+    });
+
+    B.boardTabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.tab');
+      if (!b) return;
+      var v = b.getAttribute('data-board-tab');
+      board.tab = v.indexOf('cat:') === 0 ? 'cat:' + decodeURIComponent(v.slice(4)) : v;
+      renderBoardTabs();
+      renderBoard();
+    });
+
+    B.boardSearch.addEventListener('input', function () {
+      board.q = B.boardSearch.value;
+      B.boardSearchClear.hidden = !board.q;
+      renderBoard();
+    });
+    B.boardSearchClear.addEventListener('click', function () {
+      board.q = '';
+      B.boardSearch.value = '';
+      B.boardSearchClear.hidden = true;
+      renderBoard();
+      B.boardSearch.focus();
+    });
+    B.boardSort.addEventListener('change', function () {
+      board.sort = B.boardSort.value;
+      renderBoard();
+    });
+    B.boardRefresh.addEventListener('click', refreshBoard);
+    B.boardLock.addEventListener('click', doLock);
+    B.lockSite.addEventListener('click', doLock);
+
+    B.boardView.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-board-act]');
+      if (!b) return;
+      var act = b.getAttribute('data-board-act');
+      if (act === 'retry') { loadBoard(); return; }
+      if (act === 'write') { openPostModal(null); return; }
+      if (act === 'clearq') {
+        board.q = ''; B.boardSearch.value = ''; B.boardSearchClear.hidden = true; renderBoard();
+        B.boardSearch.focus();
+        return;
+      }
+      var card = b.closest('.post-card');
+      var post = card ? findPost(card.getAttribute('data-pid')) : null;
+      var file = (post && b.getAttribute('data-fid')) ? findFile(post, b.getAttribute('data-fid')) : null;
+      if (act === 'download' && file) { downloadFile(file); return; }
+      if (act === 'preview-pdf' && file) { previewPdf(file); return; }
+      if (act === 'view-image' && file) { openLightbox(file); return; }
+      if (!post) return;
+      if (act === 'fav') togglePostFav(post);
+      else if (act === 'edit') openPostModal(post);
+      else if (act === 'del') deletePost(post);
+    });
+
+    B.pPickFiles.addEventListener('click', function () { B.pFileInput.click(); });
+    B.pFileInput.addEventListener('change', function () {
+      var files = B.pFileInput.files ? Array.prototype.slice.call(B.pFileInput.files) : [];
+      B.pFileInput.value = '';
+      if (!files.length) return;
+      addPickedFiles(files);
+    });
+    B.pAttachList.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-attach-remove]');
+      if (!b) return;
+      var key = b.getAttribute('data-attach-remove');
+      for (var i = 0; i < postAttachments.length; i++) {
+        var it = postAttachments[i];
+        if (it.key !== key) continue;
+        if (it.existing) pendingRemovedFileIds.push(it.fileId);
+        if (it.previewUrl) { try { URL.revokeObjectURL(it.previewUrl); } catch (err) {} }
+        postAttachments.splice(i, 1);
+        break;
+      }
+      renderAttachList();
+    });
+    B.postForm.addEventListener('submit', function (e) { e.preventDefault(); submitPost(); });
+
+    B.lightbox._onClose = function () {
+      lightboxSeq++;
+      B.lbImg.hidden = true;
+      B.lbImg.removeAttribute('src');
+      B.lbMsg.hidden = true;
+      B.lbDownload.onclick = null;
+    };
+    B.lightbox.addEventListener('click', function (e) {
+      if (e.target === B.lightbox || (e.target.classList && (e.target.classList.contains('lb-stage') || e.target.classList.contains('lb-wrap')))) {
+        closeOverlay(B.lightbox);
+      }
+    });
+
+    boot();
+  }
+
+
   /* ── 시작 ── */
   renderTabs();
   renderList();
+  initBoard();
 })();
 </script>
 </body>
