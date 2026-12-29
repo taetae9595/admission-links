@@ -83,13 +83,12 @@
     background-repeat:no-repeat;background-position:right 7px center;background-size:16px;
   }
 
+  /* 카테고리 칩: 가로 스크롤 대신 줄바꿈 — 모바일에서도 잘리지 않고 두 줄에 한눈에 */
   .tabs{
-    display:flex;gap:6px;overflow-x:auto;padding:1px 1px 5px;margin:0 -1px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    display:flex;flex-wrap:wrap;gap:5px 6px;padding:1px 1px 1px;margin:0 -1px;
   }
-  .tabs::-webkit-scrollbar{display:none}
   .tab{
-    flex:none;display:inline-flex;align-items:center;gap:5px;
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
     border:1.5px solid var(--line);background:var(--surface);color:#4a5568;
     border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap;
     transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
@@ -98,8 +97,16 @@
   .tab.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 10px rgba(76,110,245,.28)}
   .tab .cnt{font-size:11.5px;font-weight:700;background:rgba(24,33,54,.07);border-radius:999px;padding:1px 6px;line-height:1.45}
   .tab.active .cnt{background:rgba(255,255,255,.24)}
+  .tab-break{display:none}
+  @media (max-width:559px){
+    .tabs{gap:4px 4px}
+    .tab{padding:3px 6px;font-size:12px;gap:4px;line-height:1.35}
+    .tab .cnt{font-size:10.5px;padding:1px 4px}
+    /* 모바일: 처음 4개(전체·중요·고입·대입) 뒤에서 줄을 바꿔 깔끔한 2줄 */
+    .tab-break{display:block;flex-basis:100%;height:0;margin:-2px 0}
+  }
 
-  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);min-height:26px}
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);min-height:26px;margin-top:1px}
   .count-info{font-weight:600}
   @media (max-width:559px){ .count-info{display:none} .meta-links{margin-left:auto} }
   .meta-links{display:flex;gap:2px;margin-left:auto}
@@ -440,12 +447,20 @@
   .post-title{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
   .post-body{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
   .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+  .thumbs.single{grid-template-columns:1fr}
   .thumb{
     position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:#eef1f6;
     aspect-ratio:1/1;display:grid;place-items:center;cursor:zoom-in;
   }
+  .thumbs.single .thumb{aspect-ratio:16/10}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb-ph{font-size:26px;opacity:.6}
+  .thumb-zoom{
+    position:absolute;right:5px;bottom:5px;min-width:22px;height:22px;padding:0 5px;border-radius:7px;
+    background:rgba(8,12,22,.6);color:#fff;font-size:12px;font-weight:800;line-height:1;pointer-events:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  }
+  .thumb-zoom.wide{right:7px;bottom:7px;height:25px;padding:0 9px;font-size:11.5px}
   .doc-list{display:flex;flex-direction:column;gap:6px}
   .doc-row{display:flex;gap:5px;align-items:stretch}
   .doc-main{
@@ -556,27 +571,66 @@
   .attach-retry:hover{background:#ffecec}
   .file-note{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
 
-  /* ═══ 사진 크게 보기 ═════════════════════════════════════════ */
+  /* ═══ 사진 크게 보기 — 그 글의 사진을 큰 폭으로 세로로 이어서 ═════ */
   .overlay.lightbox{
-    z-index:85;background:rgba(8,12,22,.93);align-items:stretch;justify-content:stretch;
+    z-index:85;background:#0a0f1c;align-items:stretch;justify-content:stretch;
     padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;
   }
-  .lb-wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+  .lb-wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#0a0f1c}
   .lb-top{
-    flex:none;display:flex;align-items:center;gap:8px;
-    padding:calc(10px + env(safe-area-inset-top)) 12px 8px;color:#fff;
+    flex:none;display:flex;align-items:center;gap:7px;z-index:2;
+    padding:calc(9px + env(safe-area-inset-top)) 10px 8px;color:#fff;
+    background:rgba(10,15,28,.96);border-bottom:1px solid rgba(255,255,255,.08);
   }
-  .lb-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-count{
+    flex:none;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;white-space:nowrap;
+  }
+  .lb-name{flex:1;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dbe3f3}
   .lb-btn{
-    flex:none;height:36px;padding:0 12px;border:0;border-radius:10px;
-    background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+    flex:none;height:36px;padding:0 11px;border:0;border-radius:10px;
+    background:rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;
   }
   .lb-btn:hover{background:rgba(255,255,255,.26)}
   .lb-btn[disabled]{opacity:.45}
   .lb-close{width:36px;padding:0;font-size:15px}
-  .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 8px calc(14px + env(safe-area-inset-bottom));overflow:hidden}
-  #lightboxImg{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 12px 50px rgba(0,0,0,.5)}
-  .lb-msg{color:#c7d0e2;font-size:14px;font-weight:600}
+  .lb-seg{flex:none;display:inline-flex;background:rgba(255,255,255,.12);border-radius:10px;padding:2px;gap:2px}
+  .lb-seg-btn{height:30px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#c7d0e2;font-size:12px;font-weight:800;white-space:nowrap}
+  .lb-seg-btn[aria-pressed="true"]{background:#fff;color:#1b2440;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  @media (max-width:479px){ .lb-dl-text{display:none} .lb-btn{padding:0 9px} }
+  .lb-scroll{
+    flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(22px + env(safe-area-inset-bottom));
+  }
+  .lb-list{display:flex;flex-direction:column;gap:10px;padding:10px 0 0}
+  @media (min-width:760px){ .lb-list{max-width:980px;width:100%;margin:0 auto;padding:14px 0 0} }
+  .lb-item{position:relative;width:100%;background:#0d1424;display:flex;justify-content:center;align-items:center;min-height:96px}
+  .lb-item img{display:block;width:100%;height:auto;max-width:100%;cursor:zoom-in}
+  .lb-item.zoomed{overflow-x:auto;justify-content:flex-start}
+  .lb-item.zoomed img{width:220%;max-width:none;cursor:zoom-out}
+  .lb-loading{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;color:#c7d0e2;font-size:13.5px;font-weight:600}
+  .lb-item.is-fail{min-height:140px}
+  .lb-msg{margin:0;padding:48px 16px;text-align:center;color:#c7d0e2;font-size:14px;font-weight:600}
+  .lb-hint{margin:16px 16px 0;text-align:center;color:#7f8ba3;font-size:12px;line-height:1.55}
+  /* 가로 모드: 한 장씩 화면에 맞춰 크게, ‹ › 버튼·스와이프로 넘기기 */
+  .lb-wrap.mode-h .lb-scroll{overflow:hidden;padding-bottom:0}
+  .lb-wrap.mode-h .lb-list{
+    flex:1;min-height:0;flex-direction:row;gap:0;padding:0;max-width:none;width:100%;margin:0;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .lb-wrap.mode-h .lb-list::-webkit-scrollbar{display:none}
+  .lb-wrap.mode-h .lb-item{flex:0 0 100%;width:100%;height:100%;min-height:0;scroll-snap-align:start;background:#0a0f1c}
+  .lb-wrap.mode-h .lb-item img{width:100%;height:100%;max-height:100%;object-fit:contain;cursor:default}
+  .lb-wrap.mode-h .lb-hint{margin:6px 16px 0}
+  .lb-nav{
+    position:absolute;top:calc(50% + 27px);transform:translateY(-50%);width:48px;height:48px;
+    border:0;border-radius:50%;background:rgba(15,22,40,.62);color:#fff;font-size:32px;line-height:0;
+    display:grid;place-items:center;z-index:3;box-shadow:0 2px 12px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .lb-nav:hover{background:rgba(15,22,40,.82)}
+  .lb-nav[disabled]{opacity:.22}
+  .lb-prev{left:10px}
+  .lb-next{right:10px}
 </style>
 </head>
 <body>
@@ -856,18 +910,26 @@
   </div>
 </div>
 
-<!-- 사진 크게 보기 -->
+<!-- 사진 크게 보기 — 세로(이어 보기) / 가로(한 장씩 넘기기) -->
 <div class="overlay lightbox" id="lightbox" hidden>
-  <div class="lb-wrap" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lb-wrap" id="lbWrap" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
     <div class="lb-top">
+      <span class="lb-count" id="lbCount" hidden></span>
       <span class="lb-name" id="lbName"></span>
-      <button type="button" class="lb-btn" id="lbDownload" disabled>⬇ 다운로드</button>
+      <div class="lb-seg" role="group" aria-label="사진 보기 방식">
+        <button type="button" class="lb-seg-btn" id="lbModeV" aria-pressed="true">세로</button>
+        <button type="button" class="lb-seg-btn" id="lbModeH" aria-pressed="false">가로</button>
+      </div>
+      <button type="button" class="lb-btn" id="lbDownload" disabled aria-label="이 사진 다운로드">⬇ <span class="lb-dl-text">다운로드</span></button>
       <button type="button" class="lb-btn lb-close" data-close aria-label="닫기">✕</button>
     </div>
-    <div class="lb-stage">
+    <div class="lb-scroll" id="lbScroll">
       <p class="lb-msg" id="lbMsg">불러오는 중…</p>
-      <img id="lightboxImg" alt="" hidden>
+      <div class="lb-list" id="lbList" hidden></div>
+      <p class="lb-hint" id="lbHint" hidden>사진을 누르면 확대 ↔ 원래 폭 · 위아래로 스크롤하면 이 글의 사진을 모두 볼 수 있어요</p>
     </div>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진" hidden>‹</button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음 사진" hidden>›</button>
   </div>
 </div>
 
@@ -1151,16 +1213,22 @@
     return decodeURIComponent(view.tab.slice(4));
   }
 
+  /* 모바일 2줄 배치: 칩이 5개 이상이면 처음 4개 뒤에 줄바꿈(.tab-break)을 넣는다 (데스크톱에선 숨김) */
+  function joinTabRows(items){
+    if(items.length > 4) items = items.slice(0, 4).concat('<span class="tab-break" aria-hidden="true"></span>').concat(items.slice(4));
+    return items.join('');
+  }
+
   function renderTabs(){
     var favCount = state.sites.filter(function(s){ return s.fav; }).length;
-    var html = '';
-    html += tabHtml('all', '전체', state.sites.length, view.tab === 'all');
-    html += tabHtml('fav', '⭐ 즐겨찾기', favCount, view.tab === 'fav');
+    var items = [];
+    items.push(tabHtml('all', '전체', state.sites.length, view.tab === 'all'));
+    items.push(tabHtml('fav', '⭐ 즐겨찾기', favCount, view.tab === 'fav'));
     state.categories.forEach(function(c){
       var n = state.sites.filter(function(s){ return s.cat === c; }).length;
-      html += tabHtml(tabValueFor(c), esc(c), n, view.tab === 'cat:' + c);
+      items.push(tabHtml(tabValueFor(c), esc(c), n, view.tab === 'cat:' + c));
     });
-    el.tabs.innerHTML = html;
+    el.tabs.innerHTML = joinTabRows(items);
   }
 
   function tabHtml(value, labelHtml, count, active){
@@ -1692,6 +1760,12 @@
   });
 
   document.addEventListener('keydown', function(e){
+    // 사진 뷰어 가로 보기: ← → 로 사진 넘기기
+    if(B && B.lightbox && !B.lightbox.hidden && lbMode === 'h' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
+      e.preventDefault();
+      lbStep(e.key === 'ArrowRight' ? 1 : -1);
+      return;
+    }
     if(e.key === 'Escape'){
       var open = Array.prototype.slice.call(document.querySelectorAll('.overlay:not([hidden])'));
       if(open.length){
@@ -1712,6 +1786,7 @@
   window.addEventListener('storage', function(e){
     if(e.key === STORAGE_KEY){
       state = loadState();
+      if(!B || !B.lock || !B.lock.hidden) return;   // 잠긴 동안에는 화면을 그리지 않는다
       if(activeCat() && state.categories.indexOf(activeCat()) === -1) view.tab = 'all';
       renderTabs();
       renderList();
@@ -1752,6 +1827,15 @@
   var attachSeq = 0;
   var postSaving = false;
   var lightboxSeq = 0;
+  var lbImgs = [];      // 사진 뷰어에 담긴 사진 (그 글의 사진 전부)
+  var lbUrls = [];      // 인덱스별 blob 주소
+  var lbCur = 0;        // 지금 보고 있는 사진
+  var lbRaf = 0;
+  var lbUserScroll = false;   // 사용자가 직접 스크롤/밀기를 시작했을 때만 카운터를 따라바꾼다
+  var lbProgUntil = 0;        // ‹ › 버튼으로 부드럽게 넘기는 동안에는 스크롤 추적을 쉰다
+  var lbMode = 'v';       // 'v' = 세로 이어 보기(기본) · 'h' = 가로 한 장씩 넘기기
+  var VIEWMODE_KEY = 'admission-info:v1:view';
+  var cacheProtect = {};   // 뷰어에 떠 있는 동안에는 파일 캐시에서 비우지 않는다
   var fileCache = {};
 
   function bel(id) { return document.getElementById(id); }
@@ -1772,7 +1856,9 @@
     pImgMode: bel('pImgMode'), pAttachCount: bel('pAttachCount'),
     pUploadBar: bel('pUploadBar'), pUploadText: bel('pUploadText'), pUploadFill: bel('pUploadFill'),
     pAttachList: bel('pAttachList'), postErr: bel('postErr'),
-    lightbox: bel('lightbox'), lbImg: bel('lightboxImg'), lbMsg: bel('lbMsg'), lbName: bel('lbName'), lbDownload: bel('lbDownload')
+    lightbox: bel('lightbox'), lbMsg: bel('lbMsg'), lbName: bel('lbName'), lbDownload: bel('lbDownload'),
+    lbCount: bel('lbCount'), lbScroll: bel('lbScroll'), lbList: bel('lbList'), lbHint: bel('lbHint'),
+    lbWrap: bel('lbWrap'), lbPrev: bel('lbPrev'), lbNext: bel('lbNext'), lbModeV: bel('lbModeV'), lbModeH: bel('lbModeH')
   };
 
   /* ── 작은 도구 ── */
@@ -1932,7 +2018,22 @@
   }
 
   /* ── 잠금 화면 ── */
+  /* 잠긴 동안에는 화면(DOM)에 사이트 목록·게시판 내용을 남기지 않는다 */
+  function clearLockedDom() {
+    try {
+      el.tabs.innerHTML = ''; el.grid.innerHTML = ''; el.empty.hidden = true; el.empty.innerHTML = '';
+      el.countInfo.textContent = '';
+    } catch (e) {}
+    try {
+      B.boardTabs.innerHTML = ''; B.boardList.innerHTML = ''; B.boardEmpty.hidden = true; B.boardEmpty.innerHTML = '';
+      B.boardLoading.hidden = true; B.boardCount.textContent = ''; B.boardUsage.textContent = '';
+    } catch (e) {}
+    postAttachments = [];
+    pendingRemovedFileIds = [];
+  }
+
   function showLock(msg) {
+    clearLockedDom();
     B.appRoot.hidden = true;
     B.lock.hidden = false;
     B.lockErr.hidden = !msg;
@@ -2024,9 +2125,15 @@
   }
 
   function boot() {
-    B.lock.hidden = true;
-    B.appRoot.hidden = true;
     var token = readToken();
+    if (token) {
+      B.lock.hidden = true;
+      B.appRoot.hidden = true;
+    } else {
+      // 비밀번호가 없는 첫 방문: 서버 확인을 기다리지 않고 잠금 화면을 바로 띄운다
+      showLock('');
+      B.lockHint.textContent = '';
+    }
     sbRpc('admission_status', {}).then(function (st) {
       boardReady = !!(st && st.ready);
       return null;
@@ -2041,7 +2148,7 @@
           applyBoard(r);
           enterApp();
         }).catch(function (e) {
-          if (e && e.auth) return;
+          if (e && e.auth) return;   // forceLock이 이미 잠금 화면·안내를 띄웠다
           authToken = token;
           board.error = (e && e.network) ? '서버에 연결하지 못했어요. 새로고침을 눌러 다시 시도해 주세요.'
             : ('게시판을 불러오지 못했어요. ' + ((e && e.message) || ''));
@@ -2056,7 +2163,8 @@
         enterApp();
         return;
       }
-      showLock('');
+      if (B.lock.hidden) showLock('');
+      else B.lockHint.textContent = boardReady ? '' : '게시판 서버 설정(SQL) 전이에요. 지금은 사이트 모음만 열려요.';
     });
   }
 
@@ -2164,14 +2272,14 @@
       if (cats.indexOf(cur) === -1) board.tab = 'all';
     }
     var favCount = board.posts.filter(function (p) { return p.fav; }).length;
-    var html = '';
-    html += bTabHtml('all', '전체', board.posts.length, board.tab === 'all');
-    html += bTabHtml('fav', '⭐ 중요', favCount, board.tab === 'fav');
+    var items = [];
+    items.push(bTabHtml('all', '전체', board.posts.length, board.tab === 'all'));
+    items.push(bTabHtml('fav', '⭐ 중요', favCount, board.tab === 'fav'));
     cats.forEach(function (c) {
       var n = board.posts.filter(function (p) { return p.category === c; }).length;
-      html += bTabHtml('cat:' + encodeURIComponent(c), esc(c), n, board.tab === 'cat:' + c);
+      items.push(bTabHtml('cat:' + encodeURIComponent(c), esc(c), n, board.tab === 'cat:' + c));
     });
-    B.boardTabs.innerHTML = html;
+    B.boardTabs.innerHTML = joinTabRows(items);
   }
 
   function cmpDate(a, b, dir) {
@@ -2211,10 +2319,12 @@
 
     var thumbs = '';
     if (imgs.length) {
-      thumbs = '<div class="thumbs">' + imgs.map(function (f) {
+      var one = imgs.length === 1;
+      thumbs = '<div class="thumbs' + (one ? ' single' : '') + '">' + imgs.map(function (f) {
         var src = f.thumb_data ? esc(f.thumb_data) : '';
-        return '<button type="button" class="thumb" data-board-act="view-image" data-fid="' + esc(f.id) + '" aria-label="' + esc(f.file_name) + ' 크게 보기">' +
+        return '<button type="button" class="thumb" data-board-act="view-image" data-fid="' + esc(f.id) + '" aria-label="' + esc(f.file_name) + ' 크게 보기" title="눌러서 크게 보기">' +
           (src ? '<img src="' + src + '" alt="" loading="lazy">' : '<span class="thumb-ph">🖼️</span>') +
+          (one ? '<span class="thumb-zoom wide" aria-hidden="true">⤢ 크게 보기</span>' : '<span class="thumb-zoom" aria-hidden="true">⤢</span>') +
           '</button>';
       }).join('') + '</div>';
     }
@@ -2340,9 +2450,12 @@
         var entry = { meta: meta, blob: blob, url: url };
         var keys = Object.keys(fileCache);
         if (keys.length >= 10) {
-          var k0 = keys[0];
-          try { URL.revokeObjectURL(fileCache[k0].url); } catch (e) {}
-          delete fileCache[k0];
+          var k0 = null;
+          for (var ki = 0; ki < keys.length; ki++) { if (!cacheProtect[keys[ki]]) { k0 = keys[ki]; break; } }
+          if (k0) {
+            try { URL.revokeObjectURL(fileCache[k0].url); } catch (e) {}
+            delete fileCache[k0];
+          }
         }
         fileCache[fileId] = entry;
         return entry;
@@ -2384,30 +2497,164 @@
     });
   }
 
-  function openLightbox(file) {
+  /* ── 사진 크게 보기: 세로(이어 보기, 기본) / 가로(한 장씩 넘기기) ── */
+  function lbReadMode() {
+    try { return localStorage.getItem(VIEWMODE_KEY) === 'h' ? 'h' : 'v'; } catch (e) { return 'v'; }
+  }
+  function lbSaveMode(m) {
+    try { localStorage.setItem(VIEWMODE_KEY, m === 'h' ? 'h' : 'v'); } catch (e) {}
+  }
+
+  function lbItemTop(item) {
+    return item.getBoundingClientRect().top - B.lbScroll.getBoundingClientRect().top + B.lbScroll.scrollTop;
+  }
+
+  function lbScrollTo(idx) {
+    var item = B.lbList.children[idx];
+    if (!item) return;
+    B.lbScroll.scrollTop = Math.max(0, Math.round(lbItemTop(item)));
+  }
+
+  function lbGoto(idx, smooth) {
+    if (!lbImgs.length) return;
+    idx = Math.max(0, Math.min(lbImgs.length - 1, idx));
+    if (lbMode === 'h') {
+      var left = idx * B.lbList.clientWidth;
+      if (smooth) lbProgUntil = Date.now() + 650;
+      try { B.lbList.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' }); }
+      catch (e) { B.lbList.scrollLeft = left; }
+    } else {
+      var item = B.lbList.children[idx];
+      if (item) B.lbScroll.scrollTop = Math.max(0, Math.round(lbItemTop(item)));
+    }
+  }
+
+  function lbUpdateCurrent(idx) {
+    if (!lbImgs.length) return;
+    idx = Math.max(0, Math.min(lbImgs.length - 1, idx));
+    lbCur = idx;
+    B.lbCount.textContent = (idx + 1) + ' / ' + lbImgs.length;
+    B.lbName.textContent = lbImgs[idx].file_name || '';
+    B.lbDownload.disabled = !lbUrls[idx];
+    B.lbDownload.onclick = lbUrls[idx] ? (function (i) { return function () {
+      triggerDownload(lbUrls[i], lbImgs[i].file_name);
+      showToast('내려받았어요 · ' + lbImgs[i].file_name);
+    }; })(idx) : null;
+    if (B.lbPrev) B.lbPrev.disabled = idx <= 0;
+    if (B.lbNext) B.lbNext.disabled = idx >= lbImgs.length - 1;
+    for (var i = 0; i < B.lbList.children.length; i++) {
+      B.lbList.children[i].classList.toggle('is-cur', i === idx);
+    }
+  }
+
+  function lbSyncFromScroll() {
+    var items = B.lbList.children;
+    if (!items.length) return;
+    var sc = B.lbScroll;
+    var idx = 0;
+    if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) {
+      idx = items.length - 1;   // 바닥까지 내리면 마지막 사진으로
+    } else {
+      var y = sc.scrollTop + 14;
+      for (var i = 0; i < items.length; i++) {
+        if (lbItemTop(items[i]) <= y) idx = i; else break;
+      }
+    }
+    if (idx !== lbCur) lbUpdateCurrent(idx);
+  }
+
+  function lbSyncFromSlide() {
+    var w = B.lbList.clientWidth || 1;
+    var idx = Math.round(B.lbList.scrollLeft / w);
+    idx = Math.max(0, Math.min(lbImgs.length - 1, idx));
+    if (idx !== lbCur) lbUpdateCurrent(idx);
+  }
+
+  /* 보기 방식 적용: 세로 ↔ 가로 (현재 보고 있는 사진 자리 유지) */
+  function lbApplyMode(m, keep) {
+    lbMode = m === 'h' ? 'h' : 'v';
+    var isH = lbMode === 'h';
+    var many = lbImgs.length > 1;
+    B.lbWrap.classList.toggle('mode-h', isH);
+    B.lbModeV.setAttribute('aria-pressed', isH ? 'false' : 'true');
+    B.lbModeH.setAttribute('aria-pressed', isH ? 'true' : 'false');
+    B.lbPrev.hidden = !(isH && many);
+    B.lbNext.hidden = !(isH && many);
+    B.lbCount.hidden = !(many || isH);
+    B.lbHint.textContent = isH
+      ? '‹ › 버튼·좌우 화살표·옆으로 밀기로 넘겨요 · 위쪽 [세로]로 바꿀 수 있어요'
+      : '사진을 누르면 확대 ↔ 원래 폭 · 위아래로 스크롤하면 이 글의 사진을 모두 볼 수 있어요';
+    if (keep) {
+      lbUpdateCurrent(lbCur);
+      lbGoto(lbCur, false);
+    }
+  }
+
+  function lbStep(d) {
+    if (lbMode !== 'h' || !lbImgs.length) return;
+    var n = Math.max(0, Math.min(lbImgs.length - 1, lbCur + d));
+    if (n === lbCur) return;
+    lbUpdateCurrent(n);
+    lbGoto(n, true);
+  }
+
+  function openLightbox(file, post) {
     var seq = ++lightboxSeq;
-    B.lbName.textContent = file.file_name;
-    B.lbMsg.textContent = '불러오는 중…';
+    var all = (post && post.files ? post.files : []).filter(function (f) { return f.kind === 'image'; });
+    if (all.indexOf(file) === -1) all = [file].concat(all);
+    var start = Math.max(0, all.indexOf(file));
+    lbImgs = all;
+    lbUrls = [];
+    lbCur = start;
+    cacheProtect = {};
+    all.forEach(function (f) { cacheProtect[f.id] = true; });
+
+    B.lbList.innerHTML = '';
+    B.lbList.hidden = true;
+    B.lbCount.hidden = true;
+    B.lbHint.hidden = true;
+    B.lbName.textContent = file.file_name || '';
+    B.lbMsg.textContent = all.length > 1 ? ('사진 ' + all.length + '장 불러오는 중…') : '사진 불러오는 중…';
     B.lbMsg.hidden = false;
-    B.lbImg.hidden = true;
-    B.lbImg.removeAttribute('src');
     B.lbDownload.disabled = true;
     B.lbDownload.onclick = null;
+    B.lbScroll.scrollTop = 0;
+    B.lbList.scrollLeft = 0;
+    lbUserScroll = false;
+    lbMode = lbReadMode();
+    B.lbWrap.classList.toggle('mode-h', lbMode === 'h');
     openOverlay(B.lightbox);
-    fetchFile(file.id).then(function (en) {
+
+    Promise.all(all.map(function (f) {
+      return fetchFile(f.id).then(function (en) { return { ok: true, url: en.url }; },
+                                  function (e) { return { ok: false, err: e }; });
+    })).then(function (res) {
+      if (seq !== lightboxSeq || B.lightbox.hidden) return null;
+      lbUrls = res.map(function (r) { return r.ok ? r.url : ''; });
+      B.lbList.innerHTML = all.map(function (f, i) {
+        var r = res[i];
+        if (r.ok) return '<div class="lb-item" data-lbi="' + i + '"><img src="' + r.url + '" alt="' + esc(f.file_name) + '" draggable="false"></div>';
+        return '<div class="lb-item is-fail" data-lbi="' + i + '"><span class="lb-loading">' +
+          esc((r.err && r.err.auth) ? '다시 잠금을 풀어 주세요.' : ((r.err && r.err.message) || '사진을 불러오지 못했어요.')) + '</span></div>';
+      }).join('');
+      var imgs = Array.prototype.slice.call(B.lbList.querySelectorAll('img'));
+      return Promise.all(imgs.map(function (im) {
+        if (im.complete) return Promise.resolve();
+        return new Promise(function (ok) { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });
+      }));
+    }).then(function () {
       if (seq !== lightboxSeq || B.lightbox.hidden) return;
-      B.lbImg.src = en.url;
-      B.lbImg.hidden = false;
       B.lbMsg.hidden = true;
-      B.lbDownload.disabled = false;
-      B.lbDownload.onclick = function () {
-        triggerDownload(en.url, file.file_name);
-        showToast('내려받았어요 · ' + file.file_name);
-      };
-    }).catch(function (e) {
-      if (seq !== lightboxSeq) return;
-      B.lbMsg.textContent = (e && e.auth) ? '다시 잠금을 풀어 주세요.' : ((e && e.message) || '사진을 불러오지 못했어요.');
-    });
+      B.lbList.hidden = false;
+      B.lbHint.hidden = false;
+      lbApplyMode(lbMode, false);
+      lbUpdateCurrent(start);
+      lbGoto(start, false);
+      // 사진 높이가 잡힌 뒤 한 번 더 위치를 맞춘다
+      setTimeout(function () {
+        if (seq === lightboxSeq && !B.lightbox.hidden) { lbGoto(lbCur, false); lbUpdateCurrent(lbCur); }
+      }, 80);
+    }).catch(function () {});
   }
 
   /* ── 게시판 동작 ── */
@@ -2852,7 +3099,7 @@
       var file = (post && b.getAttribute('data-fid')) ? findFile(post, b.getAttribute('data-fid')) : null;
       if (act === 'download' && file) { downloadFile(file); return; }
       if (act === 'preview-pdf' && file) { previewPdf(file); return; }
-      if (act === 'view-image' && file) { openLightbox(file); return; }
+      if (act === 'view-image' && file) { openLightbox(file, post); return; }
       if (!post) return;
       if (act === 'fav') togglePostFav(post);
       else if (act === 'edit') openPostModal(post);
@@ -2894,24 +3141,62 @@
 
     B.lightbox._onClose = function () {
       lightboxSeq++;
-      B.lbImg.hidden = true;
-      B.lbImg.removeAttribute('src');
+      lbImgs = []; lbUrls = []; cacheProtect = {};
+      B.lbList.innerHTML = '';
+      B.lbList.hidden = true;
+      B.lbCount.hidden = true;
+      B.lbHint.hidden = true;
+      B.lbPrev.hidden = true;
+      B.lbNext.hidden = true;
       B.lbMsg.hidden = true;
+      B.lbDownload.disabled = true;
       B.lbDownload.onclick = null;
+      B.lbName.textContent = '';
     };
-    B.lightbox.addEventListener('click', function (e) {
-      if (e.target === B.lightbox || (e.target.classList && (e.target.classList.contains('lb-stage') || e.target.classList.contains('lb-wrap')))) {
-        closeOverlay(B.lightbox);
-      }
+    // 세로 모드: 사진을 누르면 그 사진만 확대(가로 스크롤) ↔ 다시 누르면 원래 폭
+    B.lbList.addEventListener('click', function (e) {
+      if (lbMode === 'h') return;
+      var it = e.target.closest ? e.target.closest('.lb-item') : null;
+      if (!it || it.classList.contains('is-fail')) return;
+      var on = !it.classList.contains('zoomed');
+      it.classList.toggle('zoomed', on);
+      if (!on) it.scrollLeft = 0;
     });
+    // 스크롤에 따라 위쪽 `n / N` · 파일명 · 다운로드 대상 바뀜 (세로: 큰 스크롤러 / 가로: 한 장씩 스크롤)
+    // 처음 열 때는 누른 사진 자리를 그대로 보여주고, 사용자가 직접 스크롤/밀기 시작한 뒤부터 따라간다.
+    function lbMarkUser(){ lbUserScroll = true; }
+    ['touchstart', 'wheel', 'pointerdown', 'mousedown', 'keydown'].forEach(function (ev) {
+      B.lbScroll.addEventListener(ev, lbMarkUser, { passive: true });
+      B.lbList.addEventListener(ev, lbMarkUser, { passive: true });
+    });
+    B.lbScroll.addEventListener('scroll', function () {
+      if (B.lightbox.hidden || lbMode === 'h' || lbRaf || Date.now() < lbProgUntil) return;
+      lbRaf = requestAnimationFrame(function () { lbRaf = 0; if (lbUserScroll) lbSyncFromScroll(); });
+    });
+    B.lbList.addEventListener('scroll', function () {
+      if (B.lightbox.hidden || lbMode !== 'h' || lbRaf || Date.now() < lbProgUntil) return;
+      lbRaf = requestAnimationFrame(function () { lbRaf = 0; if (lbUserScroll) lbSyncFromSlide(); });
+    });
+    // 보기 전환: 세로 ↔ 가로
+    B.lbModeV.addEventListener('click', function () {
+      if (lbMode === 'v') return;
+      lbSaveMode('v');
+      lbApplyMode('v', true);
+    });
+    B.lbModeH.addEventListener('click', function () {
+      if (lbMode === 'h') return;
+      lbSaveMode('h');
+      lbApplyMode('h', true);
+    });
+    B.lbPrev.addEventListener('click', function () { lbStep(-1); });
+    B.lbNext.addEventListener('click', function () { lbStep(1); });
 
     boot();
   }
 
 
   /* ── 시작 ── */
-  renderTabs();
-  renderList();
+  // 잠금을 풀기 전에는 사이트 목록(22곳)·탭을 그리지 않는다 (enterApp → setMainTab에서 렌더)
   initBoard();
 })();
 </script>
